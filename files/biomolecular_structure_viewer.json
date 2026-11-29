@@ -1,0 +1,12 @@
+{
+  "id": "192cacdd-5b81-4be1-a05b-bdae60c7d01b",
+  "name": "structural-biology/biomolecular_structure_viewer",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "structural-biology/biomolecular_structure_viewer"
+  }
+}

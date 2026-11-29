@@ -1,0 +1,16 @@
+{
+  "id": "8549825f-2c9a-47a1-a690-7600c2aa53cc",
+  "name": "Desktop",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///c%3A/Users/Default/Desktop"
+      },
+      {
+        "folderUri": "file:///c%3A/Users/DELL/OneDrive/Desktop/Compition"
+      }
+    ]
+  },
+  "permissionGrants": {},
+  "settings": {}
+}

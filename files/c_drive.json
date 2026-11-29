@@ -1,0 +1,16 @@
+{
+  "id": "6831ffa3-0c55-48b2-9453-e2975eaee3a3",
+  "name": "c:\\\\",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///c%3A/"
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

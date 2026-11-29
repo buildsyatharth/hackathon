@@ -1,0 +1,12 @@
+{
+  "id": "a8db1d1f-a4dd-4fa5-a8bc-c650fd074842",
+  "name": "swarm/swarm_board",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "swarm/swarm_board"
+  }
+}

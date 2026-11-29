@@ -1,0 +1,12 @@
+{
+  "id": "e6ffd4e3-8bb6-4fe0-a891-b3f2bb739a22",
+  "name": "android-cli-plugin/device-hub",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "android-cli-plugin/device-hub"
+  }
+}

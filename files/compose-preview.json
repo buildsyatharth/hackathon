@@ -1,0 +1,12 @@
+{
+  "id": "8abbacdb-9009-44c5-a2b9-6894f54aed6d",
+  "name": "android-cli-plugin/compose-preview",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "android-cli-plugin/compose-preview"
+  }
+}
