@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+/*.env*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and keys
+*.pem
+*.key
+*.cert
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
