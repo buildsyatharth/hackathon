@@ -199,6 +199,8 @@ def _generate_tower_id(circle: str, rng: random.Random) -> str:
     }
     code = circle_codes.get(circle, "XX")
     return f"{code}-T-{rng.randint(1000, 9999)}"
+
+
 def generate(cfg: Any, n_rows: int | None = None, seed: int | None = None) -> tuple[pd.DataFrame, pd.DataFrame, list[dict]]:
     n_rows = n_rows or cfg.dataset["n_rows"]
     seed = seed or cfg.dataset["seed"]

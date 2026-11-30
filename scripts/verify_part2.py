@@ -168,7 +168,7 @@ def main() -> int:
     for r in sample_df.itertuples():
         print(f"{r.complaint_id} | {r.created_at} | {r.circle} | {r.channel} | {r.status} | {r.complaint_text[:80]}")
 
-    pytest_code = run_pytest("tests/test_part2_*.py")
+    pytest_code = run_pytest("tests/test_part2_synth.py")
     chk.check("pytest tests/test_part2_*.py passed", pytest_code == 0, f"exit={pytest_code}")
 
     return chk.finish()

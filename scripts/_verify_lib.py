@@ -2,10 +2,8 @@
 
 import subprocess
 import sys
-import os
-import re
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 
 class Checker:
@@ -187,6 +185,37 @@ def ensure_step(cfg, step: str) -> bool:
         'prevention': paths.actions,
         'simulate': paths.simulation,
     }
+    output_file = step_files.get(step)
+    if not output_file:
+        return False
+
+    # If output file already exists, consider step done
+    if output_file.exists():
+        return True
+
+    # Run the pipeline step via subprocess
+    config_path = getattr(cfg, 'config_path', 'config/telecom.yaml')
+    try:
+        result = subprocess.run(
+            [sys.executable, "-m", "giq.pipeline", "--config", str(config_path), "--only", step, "--force"],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        if result.returncode != 0:
+            # Print only last 5 lines of stderr
+            err_lines = result.stderr.strip().split('\n')
+            for line in err_lines[-5:]:
+                print(line)
+            return False
+        return output_file.exists()
+    except subprocess.TimeoutExpired:
+        print(f"Timeout running step '{step}'")
+        return False
+    except Exception as e:
+        print(f"Error running step '{step}': {e}")
+        return False
+
 import pandas as pd
 
 
@@ -232,50 +261,3 @@ def check_p1_repeat(complaints_df: pd.DataFrame, truth_df: pd.DataFrame) -> bool
     p1_rep_rate = p1_repeat_hits / len(p1_rows)
     return p1_rep_rate >= 0.40
 
-    output_file = step_files.get(step)
-    if not output_file:
-        return False
-
-    # If output file already exists, consider step done
-    if output_file.exists():
-        return True
-
-    # Run the pipeline step via subprocess
-    config_path = getattr(cfg, 'config_path', 'config/telecom.yaml')
-    try:
-        result = subprocess.run(
-            [sys.executable, "-m", "giq.pipeline", "--config", str(config_path), "--only", step, "--force"],
-            capture_output=True,
-            text=True,
-            timeout=300,
-        )
-        if result.returncode != 0:
-            # Print only last 5 lines of stderr
-            err_lines = result.stderr.strip().split('\n')
-            for line in err_lines[-5:]:
-                print(line)
-            return False
-        return output_file.exists()
-    except subprocess.TimeoutExpired:
-        print(f"Timeout running step '{step}'")
-        return False
-    except Exception as e:
-        print(f"Error running step '{step}': {e}")
-        return False
-
-
-def run_pytest(pattern: str) -> int:
-    """Run pytest on matching test files and return exit code."""
-    result = subprocess.run(
-        [sys.executable, "-m", "pytest", pattern, "-q"],
-        capture_output=True,
-        text=True,
-    )
-    # Print only the summary line
-    if result.stdout:
-        lines = result.stdout.strip().split('\n')
-        for line in lines[-3:]:
-            print(line)
-    if result.stderr:
-        print(result.stderr.strip()[:200], file=sys.stderr)
-    return result.returncode

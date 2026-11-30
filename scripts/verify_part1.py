@@ -10,7 +10,7 @@ repo_root = Path(__file__).parent.parent.resolve()
 if str(repo_root) not in sys.path:
     sys.path.insert(0, str(repo_root))
 
-from scripts._verify_lib import Checker, config_from_args, scan_domain_leakage, ensure_step
+from scripts._verify_lib import Checker, config_from_args, scan_domain_leakage
 from giq.config_loader import ConfigError
 
 

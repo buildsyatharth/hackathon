@@ -1,8 +1,7 @@
 """Paths module for GrievanceIQ."""
 
 import pathlib
-from dataclasses import dataclass, field
-from typing import FrozenSet
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,83 @@
+import yaml
+
+config = {
+    'domain': 'telecom',
+    'display_name': 'Telecom Customer Grievances',
+    'dataset': {'n_rows': 1500, 'seed': 42, 'start_date': '2026-05-01', 'end_date': '2026-10-31'},
+    'fields': [
+        {'name': 'complaint_id', 'type': 'str'},
+        {'name': 'created_at', 'type': 'datetime'},
+        {'name': 'customer_id', 'type': 'str'},
+        {'name': 'circle', 'type': 'str'},
+        {'name': 'tower_id', 'type': 'str'},
+        {'name': 'plan', 'type': 'str'},
+        {'name': 'channel', 'type': 'str'},
+        {'name': 'agent_id', 'type': 'str'},
+        {'name': 'vendor', 'type': 'str'},
+        {'name': 'billing_release', 'type': 'str'},
+        {'name': 'complaint_text', 'type': 'str'},
+        {'name': 'status', 'type': 'str'},
+        {'name': 'resolved_at', 'type': 'datetime'},
+        {'name': 'resolution_note', 'type': 'str'},
+    ],
+    'roles': {
+        'id': 'complaint_id',
+        'timestamp': 'created_at',
+        'customer': 'customer_id',
+        'text': 'complaint_text',
+        'status': 'status',
+        'resolved_at': 'resolved_at',
+        'resolution_note': 'resolution_note',
+    },
+    'dimensions': ['circle', 'tower_id', 'plan', 'channel', 'agent_id', 'vendor', 'billing_release'],
+    'status_values': {
+        'open': ['Open', 'In Progress'],
+        'closed': ['Resolved', 'Closed'],
+        'reopened': ['Reopened'],
+    },
+    'repeat_window_days': 30,
+    'thresholds': {
+        'min_cluster_size': 15,
+        'spike_zscore': 2.5,
+        'spike_min_count': 8,
+        'hotspot_min_count': 10,
+        'hotspot_min_lift': 2.5,
+        'hotspot_alpha': 0.01,
+        'one_off_days': 3,
+        'one_off_share': 0.7,
+        'burst_days': 28,
+        'burst_share': 0.6,
+        'emerging_ratio': 2.0,
+        'cnf_flag_rate': 0.25,
+        'systemic_flag_score': 50,
+    },
+    'taxonomy': {
+        'categories': [
+            {'id': 'network_fault', 'label': 'Network fault', 'description': 'Call drops, no signal, slow or unusable mobile data'},
+            {'id': 'billing_error', 'label': 'Billing error', 'description': 'Wrong, duplicate or unexplained charges on a bill'},
+            {'id': 'sim_kyc_activation', 'label': 'SIM and KYC activation', 'description': 'SIM delivery, activation or KYC verification problems'},
+            {'id': 'plan_missell', 'label': 'Plan mis-sell', 'description': 'Plan benefits differ from what was promised at sale'},
+            {'id': 'recharge_payment_failure', 'label': 'Recharge or payment failure', 'description': 'Recharge or bill payment failed or was not credited'},
+            {'id': 'mnp_porting', 'label': 'Number portability', 'description': 'Number portability request delayed or failed'},
+            {'id': 'agent_behavior', 'label': 'Agent behavior', 'description': 'Rude, unhelpful or misleading support staff'},
+            {'id': 'other', 'label': 'Other', 'description': 'Anything that fits no other category'},
+        ],
+        'root_cause_types': [
+            {'id': 'infrastructure', 'label': 'Infrastructure', 'description': 'Faulty or under-provisioned physical or network assets'},
+            {'id': 'software_defect', 'label': 'Software defect', 'description': 'A bug or bad release in a billing or customer system'},
+            {'id': 'process_gap', 'label': 'Process gap', 'description': 'Broken, missing or ineffective operating procedure'},
+            {'id': 'vendor_failure', 'label': 'Vendor failure', 'description': 'A third-party partner not delivering to standard'},
+            {'id': 'staffing_training', 'label': 'Staffing or training', 'description': 'Skills, capacity or conduct issues in support staff'},
+            {'id': 'policy_misalignment', 'label': 'Policy misalignment', 'description': 'Policy or product terms that conflict with customer expectations'},
+            {'id': 'communication_gap', 'label': 'Communication gap', 'description': 'Customers misinformed or not informed in time'},
+            {'id': 'external_or_transient', 'label': 'External or transient', 'description': 'One-off event outside normal service delivery'},
+            {'id': 'unknown', 'label': 'Unknown', 'description': 'Evidence is not strong enough to name a cause'},
+        ],
+    },
+    'llm': {'batch_size': 15, 'max_retries': 4, 'requests_per_minute': 12, 'timeout_seconds': 60, 'cache': True},
+    'embedding': {'backend': 'auto', 'model': 'all-MiniLM-L6-v2', 'tfidf_svd_dims': 64},
+}
+
+with open('c:/Users/DELL/OneDrive/Desktop/projects/config/telecom.yaml', 'w') as f:
+    yaml.dump(config, f, sort_keys=False, allow_unicode=True)
+print('Base config written')

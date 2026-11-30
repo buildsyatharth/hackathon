@@ -4,12 +4,9 @@ import argparse
 import sys
 import time
 from importlib import import_module
-from typing import get_type_hints
+from typing import Optional
 
-import dotenv
-from pathlib import Path
-
-from giq.config_loader import load_config, ConfigError
+from giq.config_loader import load_config
 from giq.paths import get_paths
 
 

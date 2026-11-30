@@ -1,0 +1,62 @@
+PASS: load_raw returns DataFrame
+PASS: raw row count > 0
+PASS: clean.csv exists
+PASS: clean_report.json exists
+PASS: clean.csv has all expected columns
+PASS: config fields appear first
+PASS: clean row count <= raw row count
+PASS: clean_report output_rows matches
+PASS: no empty complaint_text
+PASS: no empty text_norm
+PASS: some duplicates removed
+PASS: no duplicate complaint_ids
+PASS: status_group values valid
+PASS: all week_start are Mondays
+PASS: resolution_hours column exists
+PASS: no negative resolution_hours
+PASS: enriched.csv exists
+PASS: enrich_report.json exists
+PASS: enriched.csv has all enrichment columns
+PASS: all categories valid
+PASS: all severity in 1-5
+PASS: all sentiment in -1..1
+PASS: all language valid
+PASS: all enrich_source valid
+PASS: rules category accuracy >= 0.70 (got 0.71)
+PASS: LLM client created
+PASS: LLM provider is mock
+PASS: LLM mock returns dict
+PASS: LLM mock has category
+PASS: LLM mock has severity
+PASS: LLM stats available
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\DELL\OneDrive\Desktop\projects\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\DELL\OneDrive\Desktop\projects
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_part3.py::test_config_has_enrichment_fields PASSED            [  5%]
+tests/test_part3.py::test_config_taxonomy_categories PASSED              [ 11%]
+tests/test_part3.py::test_raw_data_loads PASSED                          [ 17%]
+tests/test_part3.py::test_clean_output_exists_and_columns PASSED         [ 23%]
+tests/test_part3.py::test_clean_no_empty_text PASSED                     [ 29%]
+tests/test_part3.py::test_clean_status_group_values PASSED               [ 35%]
+tests/test_part3.py::test_clean_week_start_is_monday PASSED              [ 41%]
+tests/test_part3.py::test_clean_resolution_hours_non_negative PASSED     [ 47%]
+tests/test_part3.py::test_enrich_output_exists_and_columns PASSED        [ 52%]
+tests/test_part3.py::test_enriched_categories_valid PASSED               [ 58%]
+tests/test_part3.py::test_enriched_severity_range PASSED                 [ 64%]
+tests/test_part3.py::test_enriched_sentiment_range PASSED                [ 70%]
+tests/test_part3.py::test_enriched_language_valid PASSED                 [ 76%]
+tests/test_part3.py::test_enriched_source_valid PASSED                   [ 82%]
+tests/test_part3.py::test_llm_client_mock_mode PASSED                    [ 88%]
+tests/test_part3.py::test_rules_category_accuracy PASSED                 [ 94%]
+tests/test_part3.py::test_enrich_report_structure PASSED                 [100%]
+
+============================= 17 passed in 3.44s ==============================
+
+PASS: pytest tests/test_part3.py passed
+
+=== Summary: 32 passed, 0 failed ===
+ALL CHECKS PASSED

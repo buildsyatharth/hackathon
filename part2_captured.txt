@@ -1,0 +1,74 @@
+PASS: complaints.csv exists
+PASS: truth_labels.csv exists
+PASS: ground_truth.json exists
+PASS: row count matches n_rows
+PASS: columns match cfg.field_names in order
+PASS: complaint_id values are unique
+PASS: all created_at within dataset window
+PASS: pattern P1_TOWER_FAULT count within +-15%
+PASS: pattern P2_BILLING_BUG count within +-15%
+PASS: pattern P3_VENDOR_DELAY count within +-15%
+PASS: pattern P4_MISSELL count within +-15%
+PASS: pattern P5_AGENT_CONDUCT count within +-15%
+PASS: pattern R1_FESTIVE_SURGE count within +-15%
+PASS: pattern R2_ONE_DAY_OUTAGE count within +-15%
+PASS: P1 share among MP-T-0417 network_fault in window >= 80%
+PASS: P1 share on tower MP-T-0417 >= 80%
+PASS: P1 repeat within 30d >= 40%
+PASS: P2 billing_release v4.2 >= 95%
+PASS: P2 within 2026-08-05..2026-08-31 >= 95%
+PASS: R1 no circle > 30%
+PASS: R2 all on 2026-09-09 in Maharashtra
+PASS: hinglish share in [0.30, 0.55]
+PASS: ALL CAPS share in [0.03, 0.14]
+PASS: short text share in [0.04, 0.22]
+PASS: resolved/closed share near 0.78 (+-0.06)
+PASS: duplicates >= 1%
+PASS: odd case/spacing channels present
+PASS: blank complaint_text count >= 3
+PASS: ground_truth has 7 entries (5 planted, 2 red_herring)
+PASS: no complaint_text contains MP-T-0417
+2026-11-30 19:44:57 - giq.data.generate - INFO - Wrote 1500 synthetic complaints to data\telecom\raw\complaints.csv
+PASS: deterministic complaints.csv across repeated runs
+
+--- Sample 12 Complaints ---
+CMP-0001116 | 2026-06-12T08:49:01 | Bihar | Chatbot | Resolved | Problem.
+CMP-0001368 | 2026-05-21T03:34:58 | North East | Social Media | Resolved | Mis-selling by agent AGT-0000. Promised Unknown benefits not delivered.
+CMP-0000422 | 2026-08-22T18:48:30 | Bihar | App | Resolved | Agent AGT-0087 gave wrong information about Unknown.
+CMP-0000413 | 2026-07-03T18:21:35 | Bihar | Chatbot | Closed | Postpaid plan Postpaid 799 does not include promised data. Missold by agent AGT-
+CMP-0000451 | 2026-09-19T06:05:21 | Uttar Pradesh West | Call Center | Closed | Misleading information from agent AGT-0087. Wasted my time.
+CMP-0000861 | 2026-06-25T12:14:47 | Delhi | Website | Reopened | SIM delivery delayed by 6 days. Vendor Unknown not responding. kar nahi.
+CMP-0001063 | 2026-10-16T08:17:14 | Himachal Pradesh | Chatbot | Closed | Plan benefits not as promised at sale. Agent AGT-0000 misled me.
+CMP-0000741 | 2026-05-25T10:06:54 | Bihar | SOCIAL MEDIA | Resolved | SIM delivery delayed by 8 days. Vendor Unknown not responding.
+CMP-0001272 | 2026-05-29T02:34:29 | Uttar Pradesh East | Website | Resolved | Wrong charges on my bill. Billing release v4.0 has duplicate charges.
+CMP-0000259 | 2026-07-18T03:37:19 | Himachal Pradesh | Retail Store | Closed | SIM not activated after 1 days. KYC verification pending. ka abhi gaya thi raha.
+CMP-0000888 | 2026-06-08T21:29:05 | Kolkata | Website | Open | Network issues in my area since yesterday.
+CMP-0001432 | 2026-05-25T14:49:08 | North East | Retail Store | Closed | Bill payment not credited. Transaction ID missing for Unknown recharge.
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\DELL\OneDrive\Desktop\projects\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\DELL\OneDrive\Desktop\projects
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_part2_synth.py::TestPart2Initialization::test_synth_telecom_exists PASSED [  7%]
+tests/test_part2_synth.py::TestPart2Initialization::test_generate_dispatcher_exists PASSED [ 14%]
+tests/test_part2_synth.py::TestDataGeneration::test_generate_dataset_creates_files PASSED [ 21%]
+tests/test_part2_synth.py::TestDataGeneration::test_generate_dataset_structure PASSED [ 28%]
+tests/test_part2_synth.py::TestDataGeneration::test_ground_truth_structure PASSED [ 35%]
+tests/test_part2_synth.py::TestPatternCounts::test_pattern_counts_within_tolerance PASSED [ 42%]
+tests/test_part2_synth.py::TestP1Pattern::test_p1_tower_distribution PASSED [ 50%]
+tests/test_part2_synth.py::TestP1Pattern::test_p1_repeat_tickets PASSED  [ 57%]
+tests/test_part2_synth.py::TestP2Pattern::test_p2_billing_release PASSED [ 64%]
+tests/test_part2_synth.py::test_generate_small_deterministic PASSED      [ 71%]
+tests/test_part2_synth.py::test_run_skips_unless_force PASSED            [ 78%]
+tests/test_part2_synth.py::test_ground_truth_schema_and_counts PASSED    [ 85%]
+tests/test_part2_synth.py::test_planted_p2_and_r2_properties PASSED      [ 92%]
+tests/test_part2_synth.py::test_no_tower_id_leaked_in_text PASSED        [100%]
+
+============================= 14 passed in 8.85s ==============================
+
+PASS: pytest tests/test_part2_*.py passed
+
+=== Summary: 32 passed, 0 failed ===
+ALL CHECKS PASSED

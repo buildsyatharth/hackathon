@@ -1,0 +1,59 @@
+PASS: docs/SPEC.md exists
+PASS: Section 1 heading in SPEC.md
+PASS: Section 2 heading in SPEC.md
+PASS: Section 3 heading in SPEC.md
+PASS: Section 4 heading in SPEC.md
+PASS: Section 5 heading in SPEC.md
+PASS: Section 6 heading in SPEC.md
+PASS: Section 7 heading in SPEC.md
+PASS: Section 8 heading in SPEC.md
+PASS: Section 9 heading in SPEC.md
+PASS: cfg.role(text) == complaint_text
+PASS: 8 categories in taxonomy
+PASS: 9 root-cause types
+PASS: category ids include other
+PASS: Paths has field data_dir
+PASS: Paths has field raw_dir
+PASS: Paths has field processed_dir
+PASS: Paths has field cache_dir
+PASS: Paths has field raw_complaints
+PASS: Paths has field truth_labels
+PASS: Paths has field ground_truth
+PASS: Paths has field clean
+PASS: Paths has field clean_report
+PASS: Paths has field enriched
+PASS: Paths has field enrich_report
+PASS: Paths has field embeddings
+PASS: Paths has field clusters
+PASS: Paths has field cluster_summary
+PASS: Paths has field flags
+PASS: Paths has field patterns
+PASS: Paths has field root_causes
+PASS: Paths has field evaluation
+PASS: Paths has field actions
+PASS: Paths has field alerts
+PASS: Paths has field simulation
+PASS: Paths has field llm_cache_dir
+PASS: Paths has field llm_stats
+PASS: ensure_dirs() creates directories
+PASS: Temp YAML missing taxonomy raises ConfigError naming taxonomy
+FAIL: pipeline --list exits 0
+FAIL: scan_domain_leakage returns no offenders - Offenders: ['giq\\llm\\client.py', 'giq\\llm\\enrich.py']
+PASS: requirements.txt exists
+PASS: requirements.txt lists pandas
+PASS: requirements.txt lists numpy
+PASS: requirements.txt lists scipy
+PASS: requirements.txt lists scikit-learn
+PASS: requirements.txt lists pyyaml
+PASS: requirements.txt lists requests
+PASS: requirements.txt lists python-dotenv
+PASS: requirements.txt lists streamlit
+PASS: requirements.txt lists plotly
+PASS: requirements.txt lists pytest
+PASS: verify_all.py --upto 1 works end to end
+
+=== Summary: 51 passed, 2 failed ===
+Details:
+  - pipeline --list exits 0: 
+  - scan_domain_leakage returns no offenders: Offenders: ['giq\\llm\\client.py', 'giq\\llm\\enrich.py']
+FAILED: some checks failed

@@ -17,7 +17,6 @@ def main():
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
-    scripts_dir = repo_root / "scripts"
 
     # Determine config path
     cfg_path = args.config

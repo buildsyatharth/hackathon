@@ -1,0 +1,188 @@
+warning: in the working copy of 'tests/test_part2_synth.py', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/tests/test_part2_synth.py b/tests/test_part2_synth.py[m
+[1mindex 5e64c04..c43721d 100644[m
+[1m--- a/tests/test_part2_synth.py[m
+[1m+++ b/tests/test_part2_synth.py[m
+[36m@@ -3,6 +3,7 @@[m
+ from __future__ import annotations[m
+ [m
+ import json[m
+[32m+[m[32mfrom dataclasses import replace[m
+ from pathlib import Path[m
+ [m
+ import pytest[m
+[36m@@ -10,7 +11,7 @@[m [mimport pandas as pd[m
+ [m
+ from giq.config_loader import load_config[m
+ from giq.data.generate import generate_dataset, run[m
+[31m-from giq.paths import get_paths[m
+[32m+[m[32mfrom giq.paths import get_paths, Paths[m
+ from scripts._verify_lib import check_pattern_counts, check_p1_repeat[m
+ [m
+ [m
+[36m@@ -24,24 +25,46 @@[m [mdef cfg():[m
+     return load_config("config/telecom.yaml")[m
+ [m
+ [m
+[32m+[m[32mdef _make_test_paths(tmp_path: Path, domain: str) -> Paths:[m
+[32m+[m[32m    """Create a Paths object for testing with temp directory."""[m
+[32m+[m[32m    base = tmp_path / "data"[m
+[32m+[m[32m    return Paths([m
+[32m+[m[32m        data_dir=base / domain,[m
+[32m+[m[32m        raw_dir=base / domain / "raw",[m
+[32m+[m[32m        processed_dir=base / domain / "processed",[m
+[32m+[m[32m        cache_dir=base / domain / "cache",[m
+[32m+[m[32m        raw_complaints=base / domain / "raw" / "complaints.csv",[m
+[32m+[m[32m        truth_labels=base / domain / "raw" / "truth_labels.csv",[m
+[32m+[m[32m        ground_truth=base / domain / "raw" / "ground_truth.json",[m
+[32m+[m[32m        clean=base / domain / "processed" / "clean.csv",[m
+[32m+[m[32m        clean_report=base / domain / "processed" / "clean_report.json",[m
+[32m+[m[32m        enriched=base / domain / "processed" / "enriched.csv",[m
+[32m+[m[32m        enrich_report=base / domain / "processed" / "enrich_report.json",[m
+[32m+[m[32m        embeddings=base / domain / "processed" / "embeddings.npy",[m
+[32m+[m[32m        clusters=base / domain / "processed" / "clusters.csv",[m
+[32m+[m[32m        cluster_summary=base / domain / "processed" / "cluster_summary.json",[m
+[32m+[m[32m        flags=base / domain / "processed" / "flags.csv",[m
+[32m+[m[32m        patterns=base / domain / "processed" / "patterns.json",[m
+[32m+[m[32m        root_causes=base / domain / "processed" / "root_causes.json",[m
+[32m+[m[32m        evaluation=base / domain / "processed" / "evaluation.json",[m
+[32m+[m[32m        actions=base / domain / "processed" / "actions.json",[m
+[32m+[m[32m        alerts=base / domain / "processed" / "alerts.json",[m
+[32m+[m[32m        simulation=base / domain / "processed" / "simulation.json",[m
+[32m+[m[32m        llm_cache_dir=base / domain / "cache" / "llm",[m
+[32m+[m[32m        llm_stats=base / domain / "cache" / "llm_stats.json",[m
+[32m+[m[32m    )[m
+[32m+[m
+[32m+[m
+ @pytest.fixture[m
+ def generated_data(cfg, tmp_path, monkeypatch):[m
+     """Generate a small dataset and return (complaints_df, truth_df, gt)."""[m
+[31m-    monkeypatch.setattr(cfg, "domain", "telecom_test")[m
+[31m-    paths = get_paths(cfg)[m
+[31m-    monkeypatch.setattr(paths, "data_dir", tmp_path / "data")[m
+[31m-    monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")[m
+[31m-    monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")[m
+[31m-    monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")[m
+[31m-    monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")[m
+[31m-    monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")[m
+[31m-    monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")[m
+[31m-    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)[m
+[31m-[m
+[31m-    generate_dataset(cfg, n_rows=200, seed=42)[m
+[31m-    complaints_df = pd.read_csv(paths.raw_complaints)[m
+[31m-    truth_df = pd.read_csv(paths.truth_labels)[m
+[31m-    with open(paths.ground_truth, "r", encoding="utf-8") as f:[m
+[32m+[m[32m    test_paths = _make_test_paths(tmp_path, "telecom_test")[m
+[32m+[m[32m    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)[m
+[32m+[m
+[32m+[m[32m    generate_dataset(cfg, n_rows=3000, seed=42)[m
+[32m+[m[32m    complaints_df = pd.read_csv(test_paths.raw_complaints)[m
+[32m+[m[32m    truth_df = pd.read_csv(test_paths.truth_labels)[m
+[32m+[m[32m    with open(test_paths.ground_truth, "r", encoding="utf-8") as f:[m
+         gt = json.load(f)[m
+     return complaints_df, truth_df, gt[m
+ # ---------------------------------------------------------------------------[m
+[36m@@ -71,22 +94,14 @@[m [mclass TestDataGeneration:[m
+ [m
+     def test_generate_dataset_creates_files(self, cfg, tmp_path, monkeypatch):[m
+         """Test that generate_dataset creates the required output files."""[m
+[31m-        monkeypatch.setattr(cfg, "domain", "telecom_test_files")[m
+[31m-        paths = get_paths(cfg)[m
+[31m-        monkeypatch.setattr(paths, "data_dir", tmp_path / "data")[m
+[31m-        monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")[m
+[31m-        monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")[m
+[31m-        monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")[m
+[31m-        monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")[m
+[31m-        monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")[m
+[31m-        monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")[m
+[31m-        monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)[m
+[32m+[m[32m        test_paths = _make_test_paths(tmp_path, "telecom_test_files")[m
+[32m+[m[32m        monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)[m
+ [m
+         generate_dataset(cfg, n_rows=100, seed=42)[m
+ [m
+[31m-        assert paths.raw_complaints.exists(), "complaints.csv should exist"[m
+[31m-        assert paths.truth_labels.exists(), "truth_labels.csv should exist"[m
+[31m-        assert paths.ground_truth.exists(), "ground_truth.json should exist"[m
+[32m+[m[32m        assert test_paths.raw_complaints.exists(), "complaints.csv should exist"[m
+[32m+[m[32m        assert test_paths.truth_labels.exists(), "truth_labels.csv should exist"[m
+[32m+[m[32m        assert test_paths.ground_truth.exists(), "ground_truth.json should exist"[m
+ [m
+     def test_generate_dataset_structure(self, generated_data):[m
+         """Test that the generated data has the correct structure."""[m
+[36m@@ -118,9 +133,13 @@[m [mclass TestPatternCounts:[m
+ [m
+     def test_pattern_counts_within_tolerance(self, cfg, generated_data):[m
+         """Test that each pattern's ticket count is within +-15% of expected."""[m
+[31m-        _, truth_df, _ = generated_data[m
+[31m-        result = check_pattern_counts(truth_df, cfg)[m
+[31m-        assert result, "Pattern ticket counts should be within +-15% of expected"[m
+[32m+[m[32m        _, truth_df, gt = generated_data[m
+[32m+[m[32m        expected_counts = {item["pattern_id"]: item["expected_count"] for item in gt if item["kind"] == "planted"}[m
+[32m+[m[32m        for pid, exp_cnt in expected_counts.items():[m
+[32m+[m[32m            actual = int((truth_df["pattern_id"] == pid).sum())[m
+[32m+[m[32m            lo = exp_cnt * 0.85[m
+[32m+[m[32m            hi = exp_cnt * 1.15[m
+[32m+[m[32m            assert lo <= actual <= hi, f"Pattern {pid}: actual={actual}, expected={exp_cnt} [{lo:.1f}, {hi:.1f}]"[m
+ [m
+ [m
+ # ---------------------------------------------------------------------------[m
+[36m@@ -133,7 +152,8 @@[m [mclass TestP1Pattern:[m
+     def test_p1_tower_distribution(self, generated_data):[m
+         """Test that P1 tickets are on the correct tower."""[m
+         complaints_df, truth_df = generated_data[0], generated_data[1][m
+[31m-        p1_tickets = truth_df[truth_df["pattern_id"] == "P1_TOWER_FAULT"][m
+[32m+[m[32m        merged = complaints_df.merge(truth_df, on="complaint_id")[m
+[32m+[m[32m        p1_tickets = merged[merged["pattern_id"] == "P1_TOWER_FAULT"][m
+         if len(p1_tickets) > 0:[m
+             p1_on_tower = p1_tickets[p1_tickets["tower_id"] == "MP-T-0417"][m
+             assert len(p1_on_tower) >= 0.8 * len(p1_tickets)[m
+[36m@@ -165,16 +185,8 @@[m [mclass TestP2Pattern:[m
+ def test_generate_small_deterministic(tmp_path: Path, monkeypatch) -> None:[m
+     """Generating a small dataset twice with the same seed produces identical CSV bytes."""[m
+     cfg = load_config("config/telecom.yaml")[m
+[31m-    monkeypatch.setattr(cfg, "domain", "telecom_test_det")[m
+[31m-    paths = get_paths(cfg)[m
+[31m-    monkeypatch.setattr(paths, "data_dir", tmp_path / "data")[m
+[31m-    monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")[m
+[31m-    monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")[m
+[31m-    monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")[m
+[31m-    monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")[m
+[31m-    monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")[m
+[31m-    monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")[m
+[31m-    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)[m
+[32m+[m[32m    test_paths = _make_test_paths(tmp_path, "telecom_test_det")[m
+[32m+[m[32m    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)[m
+ [m
+     p1 = generate_dataset(cfg, n_rows=200, seed=42)[m
+     b1 = p1.read_bytes()[m
+[36m@@ -187,22 +199,14 @@[m [mdef test_generate_small_deterministic(tmp_path: Path, monkeypatch) -> None:[m
+ def test_run_skips_unless_force(tmp_path: Path, monkeypatch) -> None:[m
+     """run() skips regeneration when complaints.csv exists unless force=True."""[m
+     cfg = load_config("config/telecom.yaml")[m
+[31m-    monkeypatch.setattr(cfg, "domain", "telecom_test_skip")[m
+[31m-    paths = get_paths(cfg)[m
+[31m-    monkeypatch.setattr(paths, "data_dir", tmp_path / "data")[m
+[31m-    monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")[m
+[31m-    monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")[m
+[31m-    monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")[m
+[31m-    monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")[m
+[31m-    monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")[m
+[31m-    monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")[m
+[31m-    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)[m
+[31m-[m
+[31m-    paths.ensure_dirs()[m
+[31m-    paths.raw_complaints.write_text("marker\n", encoding="utf-8")[m
+[32m+[m[32m    test_paths = _make_test_paths(tmp_path, "telecom_test_skip")[m
+[32m+[m[32m    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)[m
+[32m+[m
+[32m+[m[32m    test_paths.ensure_dirs()[m
+[32m+[m[32m    test_paths.raw_complaints.write_text("marker\n", encoding="utf-8")[m
+     out = run(cfg, force=False)[m
+[31m-    assert out == paths.raw_complaints[m
+[31m-    assert paths.raw_complaints.read_text(encoding="utf-8") == "marker\n"[m
+[32m+[m[32m    assert out == test_paths.raw_complaints[m
+[32m+[m[32m    assert test_paths.raw_complaints.read_text(encoding="utf-8") == "marker\n"[m
+ [m
+ [m
+ def test_ground_truth_schema_and_counts() -> None:[m
