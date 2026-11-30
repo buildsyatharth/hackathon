@@ -39,11 +39,11 @@ def _count_hinglish(texts: list[str]) -> float:
 
 def main() -> int:
     """Execute Part 2 checks and pytest suite."""
-    cfg = config_from_args()
+    cfg, _ = config_from_args()
     paths = get_paths(cfg)
     ensure_step(cfg, "generate")
 
-    chk = Checker("Part 2: Synthetic Telecom Data")
+    chk = Checker()
 
     complaints_path = paths.raw_complaints
     truth_path = paths.truth_labels

@@ -187,17 +187,95 @@ def ensure_step(cfg, step: str) -> bool:
         'prevention': paths.actions,
         'simulate': paths.simulation,
     }
+import pandas as pd
+
+
+def check_pattern_counts(truth_df: pd.DataFrame, cfg) -> bool:
+    """Check that each pattern's ticket count is within +-15% of expected."""
+    import json
+    from giq.paths import get_paths
+    paths = get_paths(cfg)
+    if not paths.ground_truth.exists():
+        return False
+    with open(paths.ground_truth, "r", encoding="utf-8") as f:
+        gt = json.load(f)
+    expected_counts = {item["pattern_id"]: item["expected_count"] for item in gt if item["kind"] == "planted"}
+    for pid, exp_cnt in expected_counts.items():
+        actual = int((truth_df["pattern_id"] == pid).sum())
+        lo = exp_cnt * 0.85
+        hi = exp_cnt * 1.15
+        if not (lo <= actual <= hi):
+            return False
+    return True
+
+
+def check_p1_repeat(complaints_df: pd.DataFrame, truth_df: pd.DataFrame) -> bool:
+    """Check that P1 tickets have repeat tickets within 30 days (>=40%)."""
+    merged = complaints_df.merge(truth_df, on="complaint_id", how="inner")
+    p1_rows = merged[merged["pattern_id"] == "P1_TOWER_FAULT"]
+    if len(p1_rows) == 0:
+        return False
+    p1_repeat_hits = 0
+    p1_sorted = p1_rows.sort_values("created_at")
+    p1_dt = pd.to_datetime(p1_sorted["created_at"], errors="coerce")
+    for idx_i, (row_i, dt_i) in enumerate(zip(p1_sorted.itertuples(), p1_dt)):
+        later = p1_sorted.iloc[idx_i + 1:]
+        later_dt = p1_dt.iloc[idx_i + 1:]
+        matches = later[
+            (later["customer_id"] == row_i.customer_id)
+            & (later["true_category"] == row_i.true_category)
+            & ((later_dt - dt_i).dt.total_seconds() > 0)
+            & ((later_dt - dt_i).dt.total_seconds() <= 30 * 86400)
+        ]
+        if len(matches) > 0:
+            p1_repeat_hits += 1
+    p1_rep_rate = p1_repeat_hits / len(p1_rows)
+    return p1_rep_rate >= 0.40
 
     output_file = step_files.get(step)
     if not output_file:
         return False
 
-    # Run the pipeline step
-    try:
-        from giq.pipeline import run_pipeline
-        run_pipeline(cfg.path, only=step, force=True)
-    except Exception as e:
-        print(f"Warning: Step '{step}' raised: {e}")
+    # If output file already exists, consider step done
+    if output_file.exists():
+        return True
 
-    # Check if output file exists
-    return output_file.exists()
+    # Run the pipeline step via subprocess
+    config_path = getattr(cfg, 'config_path', 'config/telecom.yaml')
+    try:
+        result = subprocess.run(
+            [sys.executable, "-m", "giq.pipeline", "--config", str(config_path), "--only", step, "--force"],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        if result.returncode != 0:
+            # Print only last 5 lines of stderr
+            err_lines = result.stderr.strip().split('\n')
+            for line in err_lines[-5:]:
+                print(line)
+            return False
+        return output_file.exists()
+    except subprocess.TimeoutExpired:
+        print(f"Timeout running step '{step}'")
+        return False
+    except Exception as e:
+        print(f"Error running step '{step}': {e}")
+        return False
+
+
+def run_pytest(pattern: str) -> int:
+    """Run pytest on matching test files and return exit code."""
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", pattern, "-q"],
+        capture_output=True,
+        text=True,
+    )
+    # Print only the summary line
+    if result.stdout:
+        lines = result.stdout.strip().split('\n')
+        for line in lines[-3:]:
+            print(line)
+    if result.stderr:
+        print(result.stderr.strip()[:200], file=sys.stderr)
+    return result.returncode

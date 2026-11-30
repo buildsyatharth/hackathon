@@ -1,7 +1,7 @@
 domain: telecom
 display_name: Telecom Customer Grievances
 dataset:
-  n_rows: 3000
+  n_rows: 1500
   seed: 42
   start_date: '2026-05-01'
   end_date: '2026-10-31'

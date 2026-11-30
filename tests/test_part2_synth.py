@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ import pandas as pd
 
 from giq.config_loader import load_config
 from giq.data.generate import generate_dataset, run
-from giq.paths import get_paths
+from giq.paths import get_paths, Paths
 from scripts._verify_lib import check_pattern_counts, check_p1_repeat
 
 
@@ -24,24 +25,46 @@ def cfg():
     return load_config("config/telecom.yaml")
 
 
+def _make_test_paths(tmp_path: Path, domain: str) -> Paths:
+    """Create a Paths object for testing with temp directory."""
+    base = tmp_path / "data"
+    return Paths(
+        data_dir=base / domain,
+        raw_dir=base / domain / "raw",
+        processed_dir=base / domain / "processed",
+        cache_dir=base / domain / "cache",
+        raw_complaints=base / domain / "raw" / "complaints.csv",
+        truth_labels=base / domain / "raw" / "truth_labels.csv",
+        ground_truth=base / domain / "raw" / "ground_truth.json",
+        clean=base / domain / "processed" / "clean.csv",
+        clean_report=base / domain / "processed" / "clean_report.json",
+        enriched=base / domain / "processed" / "enriched.csv",
+        enrich_report=base / domain / "processed" / "enrich_report.json",
+        embeddings=base / domain / "processed" / "embeddings.npy",
+        clusters=base / domain / "processed" / "clusters.csv",
+        cluster_summary=base / domain / "processed" / "cluster_summary.json",
+        flags=base / domain / "processed" / "flags.csv",
+        patterns=base / domain / "processed" / "patterns.json",
+        root_causes=base / domain / "processed" / "root_causes.json",
+        evaluation=base / domain / "processed" / "evaluation.json",
+        actions=base / domain / "processed" / "actions.json",
+        alerts=base / domain / "processed" / "alerts.json",
+        simulation=base / domain / "processed" / "simulation.json",
+        llm_cache_dir=base / domain / "cache" / "llm",
+        llm_stats=base / domain / "cache" / "llm_stats.json",
+    )
+
+
 @pytest.fixture
 def generated_data(cfg, tmp_path, monkeypatch):
     """Generate a small dataset and return (complaints_df, truth_df, gt)."""
-    monkeypatch.setattr(cfg, "domain", "telecom_test")
-    paths = get_paths(cfg)
-    monkeypatch.setattr(paths, "data_dir", tmp_path / "data")
-    monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")
-    monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")
-    monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")
-    monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")
-    monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")
-    monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")
-    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)
+    test_paths = _make_test_paths(tmp_path, "telecom_test")
+    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)
 
-    generate_dataset(cfg, n_rows=200, seed=42)
-    complaints_df = pd.read_csv(paths.raw_complaints)
-    truth_df = pd.read_csv(paths.truth_labels)
-    with open(paths.ground_truth, "r", encoding="utf-8") as f:
+    generate_dataset(cfg, n_rows=3000, seed=42)
+    complaints_df = pd.read_csv(test_paths.raw_complaints)
+    truth_df = pd.read_csv(test_paths.truth_labels)
+    with open(test_paths.ground_truth, "r", encoding="utf-8") as f:
         gt = json.load(f)
     return complaints_df, truth_df, gt
 # ---------------------------------------------------------------------------
@@ -71,22 +94,14 @@ class TestDataGeneration:
 
     def test_generate_dataset_creates_files(self, cfg, tmp_path, monkeypatch):
         """Test that generate_dataset creates the required output files."""
-        monkeypatch.setattr(cfg, "domain", "telecom_test_files")
-        paths = get_paths(cfg)
-        monkeypatch.setattr(paths, "data_dir", tmp_path / "data")
-        monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")
-        monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")
-        monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")
-        monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")
-        monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")
-        monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")
-        monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)
+        test_paths = _make_test_paths(tmp_path, "telecom_test_files")
+        monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)
 
         generate_dataset(cfg, n_rows=100, seed=42)
 
-        assert paths.raw_complaints.exists(), "complaints.csv should exist"
-        assert paths.truth_labels.exists(), "truth_labels.csv should exist"
-        assert paths.ground_truth.exists(), "ground_truth.json should exist"
+        assert test_paths.raw_complaints.exists(), "complaints.csv should exist"
+        assert test_paths.truth_labels.exists(), "truth_labels.csv should exist"
+        assert test_paths.ground_truth.exists(), "ground_truth.json should exist"
 
     def test_generate_dataset_structure(self, generated_data):
         """Test that the generated data has the correct structure."""
@@ -118,9 +133,13 @@ class TestPatternCounts:
 
     def test_pattern_counts_within_tolerance(self, cfg, generated_data):
         """Test that each pattern's ticket count is within +-15% of expected."""
-        _, truth_df, _ = generated_data
-        result = check_pattern_counts(truth_df, cfg)
-        assert result, "Pattern ticket counts should be within +-15% of expected"
+        _, truth_df, gt = generated_data
+        expected_counts = {item["pattern_id"]: item["expected_count"] for item in gt if item["kind"] == "planted"}
+        for pid, exp_cnt in expected_counts.items():
+            actual = int((truth_df["pattern_id"] == pid).sum())
+            lo = exp_cnt * 0.85
+            hi = exp_cnt * 1.15
+            assert lo <= actual <= hi, f"Pattern {pid}: actual={actual}, expected={exp_cnt} [{lo:.1f}, {hi:.1f}]"
 
 
 # ---------------------------------------------------------------------------
@@ -133,7 +152,8 @@ class TestP1Pattern:
     def test_p1_tower_distribution(self, generated_data):
         """Test that P1 tickets are on the correct tower."""
         complaints_df, truth_df = generated_data[0], generated_data[1]
-        p1_tickets = truth_df[truth_df["pattern_id"] == "P1_TOWER_FAULT"]
+        merged = complaints_df.merge(truth_df, on="complaint_id")
+        p1_tickets = merged[merged["pattern_id"] == "P1_TOWER_FAULT"]
         if len(p1_tickets) > 0:
             p1_on_tower = p1_tickets[p1_tickets["tower_id"] == "MP-T-0417"]
             assert len(p1_on_tower) >= 0.8 * len(p1_tickets)
@@ -165,16 +185,8 @@ class TestP2Pattern:
 def test_generate_small_deterministic(tmp_path: Path, monkeypatch) -> None:
     """Generating a small dataset twice with the same seed produces identical CSV bytes."""
     cfg = load_config("config/telecom.yaml")
-    monkeypatch.setattr(cfg, "domain", "telecom_test_det")
-    paths = get_paths(cfg)
-    monkeypatch.setattr(paths, "data_dir", tmp_path / "data")
-    monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")
-    monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")
-    monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")
-    monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")
-    monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")
-    monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")
-    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)
+    test_paths = _make_test_paths(tmp_path, "telecom_test_det")
+    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)
 
     p1 = generate_dataset(cfg, n_rows=200, seed=42)
     b1 = p1.read_bytes()
@@ -187,22 +199,14 @@ def test_generate_small_deterministic(tmp_path: Path, monkeypatch) -> None:
 def test_run_skips_unless_force(tmp_path: Path, monkeypatch) -> None:
     """run() skips regeneration when complaints.csv exists unless force=True."""
     cfg = load_config("config/telecom.yaml")
-    monkeypatch.setattr(cfg, "domain", "telecom_test_skip")
-    paths = get_paths(cfg)
-    monkeypatch.setattr(paths, "data_dir", tmp_path / "data")
-    monkeypatch.setattr(paths, "raw_dir", tmp_path / "data" / "raw")
-    monkeypatch.setattr(paths, "processed_dir", tmp_path / "data" / "processed")
-    monkeypatch.setattr(paths, "cache_dir", tmp_path / "data" / "cache")
-    monkeypatch.setattr(paths, "raw_complaints", tmp_path / "data" / "raw" / "complaints.csv")
-    monkeypatch.setattr(paths, "truth_labels", tmp_path / "data" / "raw" / "truth_labels.csv")
-    monkeypatch.setattr(paths, "ground_truth", tmp_path / "data" / "raw" / "ground_truth.json")
-    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: paths)
+    test_paths = _make_test_paths(tmp_path, "telecom_test_skip")
+    monkeypatch.setattr("giq.data.generate.get_paths", lambda _cfg: test_paths)
 
-    paths.ensure_dirs()
-    paths.raw_complaints.write_text("marker\n", encoding="utf-8")
+    test_paths.ensure_dirs()
+    test_paths.raw_complaints.write_text("marker\n", encoding="utf-8")
     out = run(cfg, force=False)
-    assert out == paths.raw_complaints
-    assert paths.raw_complaints.read_text(encoding="utf-8") == "marker\n"
+    assert out == test_paths.raw_complaints
+    assert test_paths.raw_complaints.read_text(encoding="utf-8") == "marker\n"
 
 
 def test_ground_truth_schema_and_counts() -> None:

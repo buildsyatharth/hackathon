@@ -35,7 +35,11 @@ class Paths:
 
     def ensure_dirs(self) -> None:
         """Create all directories if they don't exist."""
-        for attr in self.__dataclass_fields__:
+        dir_attrs = {
+            "data_dir", "raw_dir", "processed_dir", "cache_dir",
+            "llm_cache_dir",
+        }
+        for attr in dir_attrs:
             path = getattr(self, attr)
             if isinstance(path, pathlib.Path):
                 path.mkdir(parents=True, exist_ok=True)
