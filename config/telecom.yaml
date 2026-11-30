@@ -324,3 +324,56 @@ dimension_hints:
 rootcause:
   max_clusters: 40
   min_evidence_items: 3
+
+prevention:
+  owners:
+    infrastructure: "Network Engineering"
+    software_defect: "Platform Engineering"
+    process_gap: "Operations Excellence"
+    vendor_failure: "Vendor Management"
+    staffing_training: "Customer Experience"
+    policy_misalignment: "Product Management"
+    communication_gap: "Customer Communications"
+    external_or_transient: "Incident Management"
+    unknown: "Root Cause Analysis Team"
+  fix_effectiveness:
+    infrastructure: 0.85
+    software_defect: 0.90
+    process_gap: 0.75
+    vendor_failure: 0.70
+    staffing_training: 0.65
+    policy_misalignment: 0.60
+    communication_gap: 0.55
+    external_or_transient: 0.30
+    unknown: 0.20
+  playbook_templates:
+    infrastructure:
+      - "Replace or upgrade {dimension}={value} to resolve {label} complaints"
+      - "Deploy proactive monitoring on {dimension}={value} for early detection of {label}"
+    software_defect:
+      - "Roll back {dimension}={value} and patch root cause of {label}"
+      - "Add regression tests for {label} scenario in {dimension}={value}"
+    process_gap:
+      - "Redesign {dimension} process to prevent {label} failures"
+      - "Automate {dimension} handoff to eliminate {label} gaps"
+    vendor_failure:
+      - "Enforce SLA penalties on {dimension}={value} for {label} breaches"
+      - "Onboard backup vendor for {dimension}={value} to mitigate {label} risk"
+    staffing_training:
+      - "Retrain {dimension}={value} on {label} handling with new SOPs"
+      - "Add quality audits for {dimension}={value} on {label} interactions"
+    policy_misalignment:
+      - "Revise {dimension} terms to align with {label} expectations"
+      - "Launch transparency campaign for {dimension}={value} on {label}"
+    communication_gap:
+      - "Send proactive {dimension}={value} notifications for {label} events"
+      - "Update {dimension} self-service FAQs to cover {label}"
+    external_or_transient:
+      - "Create incident runbook for {label} affecting {dimension}={value}"
+      - "Set up automated alerts for {label} patterns in {dimension}={value}"
+    unknown:
+      - "Deep-dive analysis on {dimension}={value} to identify {label} root cause"
+      - "Expand data collection on {dimension}={value} for {label} diagnosis"
+  max_actions: 15
+  ramp_weeks: 4
+  alert_k_sigma: 3
