@@ -52,8 +52,12 @@ from giq.prevention.engine import (
 
 logger = get_logger(__name__)
 
-OUTPUTS_ROOT = Path("outputs")
-UPLOADS_ROOT = Path("uploads")
+# Repository-root-relative so the pipeline writes/reads outputs and uploads
+# next to the repo (where ``app/streamlit_app.py`` looks) regardless of the
+# current working directory Streamlit is launched from.
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+OUTPUTS_ROOT = _REPO_ROOT / "outputs"
+UPLOADS_ROOT = _REPO_ROOT / "uploads"
 
 
 class PipelineError(Exception):

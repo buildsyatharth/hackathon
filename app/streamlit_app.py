@@ -1,7 +1,19 @@
 """GrievanceIQ dashboard — driven by the live pipeline (not saved files)."""
 from __future__ import annotations
 
+import sys
 from pathlib import Path
+
+# Ensure ``from pipeline.run import ...`` (and the sibling ``app``/``giq``
+# packages) resolve no matter which directory Streamlit launches
+# ``app/streamlit_app.py`` from. The repository root is the folder that
+# contains the ``pipeline`` package (a sibling of ``app/``).
+_here = Path(__file__).resolve()
+for _p in [_here.parent, *_here.parents]:
+    if (_p / "pipeline").is_dir():
+        sys.path.insert(0, str(_p))
+        break
+ROOT = next((p for p in [_here.parent, *_here.parents] if (p / "pipeline").is_dir()), _here.parent)
 import re
 import io
 import csv
@@ -20,12 +32,10 @@ from pipeline.run import (
     run_pipeline,
     simulate,
     PipelineResult,
-    OUTPUTS_ROOT,
-    UPLOADS_ROOT,
     CATEGORY_DISPLAY,
     PipelineError,
 )
-from giq.config_loader import Config
+from giq.config_loader import Config, load_config
 from giq.logging_utils import get_logger
 
 logger = get_logger(__name__)
@@ -87,13 +97,13 @@ def _ensure_session_state() -> None:
 @st.cache_data(show_spinner=False, ttl=300)
 def _cached_run_pipeline(file_hash: str, config_path: str) -> PipelineResult:
     """Run the pipeline, cached by the hash of the source CSV file."""
-    raw_df = pd.read_csv(UPLOADS_ROOT / f"{file_hash}.csv")
+    raw_df = pd.read_csv(ROOT / "uploads" / f"{file_hash}.csv")
     return run_pipeline(raw_df, config_path=config_path, progress_cb=None)
 
 
 def _save_uploaded_file(uploaded) -> str:
     file_hash = hashlib.md5(uploaded.getvalue()).hexdigest()
-    dest = UPLOADS_ROOT / f"{file_hash}.csv"
+    dest = ROOT / "uploads" / f"{file_hash}.csv"
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(uploaded.getvalue())
@@ -331,7 +341,9 @@ def render_sidebar(processed: Path) -> None:
             use_container_width=True,
             type="primary",
         ):
-            config_path = st.session_state.get("pipeline_config", "config/telecom.yaml")
+            config_path = st.session_state.get(
+                "pipeline_config", str(ROOT / "config" / "telecom.yaml")
+            )
             _run_demo_pipeline(config_path)
 
         st.download_button(
@@ -355,7 +367,9 @@ def render_sidebar(processed: Path) -> None:
             st.session_state.active_dataset_name = uploaded.name
 
         config_path = st.text_input(
-            "Config path", value="config/telecom.yaml", key="pipeline_config"
+            "Config path",
+            value=str(ROOT / "config" / "telecom.yaml"),
+            key="pipeline_config",
         )
 
         col_run, col_clear = st.columns([2, 1])
@@ -383,7 +397,7 @@ def render_sidebar(processed: Path) -> None:
                     st.session_state.file_hash = file_hash
                     st.session_state.active_dataset_source = "upload"
                     st.session_state.active_dataset_name = uploaded.name
-                    raw_df = pd.read_csv(UPLOADS_ROOT / f"{file_hash}.csv")
+                    raw_df = pd.read_csv(ROOT / "uploads" / f"{file_hash}.csv")
                     st.session_state.raw_df = raw_df
                     st.session_state.pipeline_running = True
                     st.session_state.pipeline_progress = 0.0
@@ -518,13 +532,12 @@ def render_dataset_banner(config_path: str) -> None:
 # ---------------------------------------------------------------------------
 # Data tab helpers
 # ---------------------------------------------------------------------------
-SAMPLE_DATA_PATH = Path("data/telecom/raw/complaints.csv")
+SAMPLE_DATA_PATH = ROOT / "data" / "telecom" / "raw" / "complaints.csv"
 
 # Bundled demo data shipped with the app (project root: data/sample_complaints.csv).
 # Resolved relative to this file so it never depends on the current working directory;
 # no absolute or C:\\ paths are used.
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEMO_DATA_PATH = PROJECT_ROOT / "data" / "sample_complaints.csv"
+DEMO_DATA_PATH = ROOT / "data" / "sample_complaints.csv"
 
 REQUIRED_COLUMNS = [
     "complaint_id", "created_at", "customer_id", "complaint_text",
@@ -626,7 +639,7 @@ def _run_demo_pipeline(config_path: str) -> None:
     demo_df = _load_demo_df()
     content = _load_demo_bytes()
     file_hash = hashlib.md5(content).hexdigest()
-    dest = UPLOADS_ROOT / f"{file_hash}.csv"
+    dest = ROOT / "uploads" / f"{file_hash}.csv"
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
@@ -660,7 +673,7 @@ def _save_uploaded_file_like(df: pd.DataFrame, file_name: str) -> str:
     """Save a DataFrame to the uploads folder and return its MD5 hash."""
     content = df.to_csv(index=False).encode("utf-8")
     file_hash = hashlib.md5(content).hexdigest()
-    dest = UPLOADS_ROOT / f"{file_hash}.csv"
+    dest = ROOT / "uploads" / f"{file_hash}.csv"
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
@@ -744,7 +757,9 @@ def _data_tab(result: PipelineResult | None) -> None:
     # ── Run analysis ─────────────────────────────────────────────────────
     st.markdown("##### 3. Run analysis")
     config_path = st.text_input(
-        "Config path", value="config/telecom.yaml", key="data_tab_config_path"
+        "Config path",
+        value=str(ROOT / "config" / "telecom.yaml"),
+        key="data_tab_config_path",
     )
 
     ready = (
@@ -931,7 +946,7 @@ def _load_latest_outputs() -> PipelineResult | None:
     This lets the website show data on first visit without requiring the user
     to upload and run a CSV manually.
     """
-    latest_dir = OUTPUTS_ROOT / "latest"
+    latest_dir = ROOT / "outputs" / "latest"
     if not latest_dir.exists():
         return None
 
@@ -963,15 +978,15 @@ def _load_latest_outputs() -> PipelineResult | None:
             latest_dir / "clusters.csv", dtype=str, keep_default_na=False
         )
 
-        cfg = load_config("config/telecom.yaml")
+        cfg = load_config(ROOT / "config" / "telecom.yaml")
 
         run_id = (
-            (OUTPUTS_ROOT / "latest_run_id.txt").read_text(encoding="utf-8").strip()
+            (ROOT / "outputs" / "latest_run_id.txt").read_text(encoding="utf-8").strip()
         )
 
         return PipelineResult(
             run_id=run_id,
-            config_path="config/telecom.yaml",
+            config_path=str(ROOT / "config" / "telecom.yaml"),
             cfg=cfg,
             clean=clean,
             clean_report={},
@@ -1015,7 +1030,9 @@ def main() -> None:
         st.session_state.overview_show_all = False
 
     result: PipelineResult | None = st.session_state.pipeline_result
-    config_path = st.session_state.get("pipeline_config", "config/telecom.yaml")
+    config_path = st.session_state.get(
+        "pipeline_config", str(ROOT / "config" / "telecom.yaml")
+    )
 
     # Auto-load the demo on first visit: no uploaded file and no previous run in
     # st.session_state -> run the pipeline on the bundled demo data so the dashboard
