@@ -7,8 +7,8 @@
 | 3: Data Loading & Cleaning | Complete | CSV loading, normalization |
 | 4: Embed, Cluster, Detect Patterns | Complete | NLP clustering, pattern detection |
 | 5: Root-Cause Engine | Complete | Root cause analysis, evaluation |
-| 6: Prevention, Alerts, Simulator | Not Started | Prevention simulation |
-| 7: Dashboard, Bank Domain, Demo Kit | Not Started | Streamlit UI, bank.yaml, demo kit |
+| 6: Prevention, Alerts, Simulator | Complete | Prevention actions, alerts, early-warning rules, impact simulator |
+| 7: Dashboard (light) | Complete | Streamlit UI for telecom (Overview, Root causes, Actions, Hotspots, Explorer, Ask, Evaluation); bank domain deferred to Part 8 |
 
 ## Fixes
 
@@ -144,39 +144,51 @@
 
 ---
 
-## Part 6: Prevention, Alerts, Simulator — NOT STARTED
+## Part 6: Prevention, Alerts, Simulator — COMPLETE
 
-**Planned files:**
-- `giq/prevention/engine.py` — Generate `actions.json` (prevention actions with priority, effort, target, rationale, early_warning_rule, proactive_message)
-- `giq/prevention/simulator.py` — Generate `simulation.json` (baseline monthly, scenarios with action_ids, months, total_avoided, pct_reduction)
-- `giq/prevention/__init__.py` — Package init
-- `scripts/verify_part6.py` — Verification for prevention outputs
-- `tests/test_part6.py` — Tests for action generation and simulation
+**Created:**
+- `giq/prevention/__init__.py` — Package init exposing `run_prevention`, `run_simulator`, `simulate`, `PreventionAction`, `Alert`, `SimulationOutput`
+- `giq/prevention/engine.py` — Prevention engine: builds `PreventionAction` per systemic root cause (priority P1/P2/P3, effort low/medium/high, early-warning rule, proactive EN/Hinglish message, rationale) plus CNF guard actions; writes `actions.json` and `alerts.json`
+- `giq/prevention/simulator.py` — Impact simulator: top1/top3/all scenarios over a 3-month horizon with linear ramp, combined multiplicative reduction, `total_avoided`, `pct_reduction`, `repeats_avoided`; writes `simulation.json`
+- `scripts/verify_part6.py` — Verification for prevention outputs (actions, alerts, simulation existence; systemic clusters have actions)
 
-**Expected outputs:**
-- `data/telecom/processed/actions.json` — List of prevention actions per SPEC §65-66
+**Outputs generated:**
+- `data/telecom/processed/actions.json` — Prevention actions per SPEC §65-66 (priority, effort, target, rationale, early_warning_rule, proactive_message)
 - `data/telecom/processed/alerts.json` — Firing/OK alerts per SPEC §66
-- `data/telecom/processed/simulation.json` — Impact simulation per SPEC §67-68
+- `data/telecom/processed/simulation.json` — Impact simulation per SPEC §67-68 (top1/top3/all scenarios)
+
+**Pipeline registration:**
+- `prevention` → `giq.prevention.engine.run`
+- `simulate` → `giq.prevention.simulator.run`
+
+**Limits verified:**
+- Actions only for systemic root causes (is_systemic) + CNF guard actions for high-CNF clusters
+- Priority: P1 (score ≥ 60 & avoided ≥ 5), P2 (score ≥ 50 or avoided ≥ 2), P3 otherwise
+- Effort: high/medium/low from fix_effectiveness and root_cause_type
+- Expected reduction capped at 95%
+- Scenarios: top1, top3, all with monthly baseline/with-actions projections
+- All 3 processed prevention files present and loadable
+
+**Gap:** `tests/test_part6.py` does not yet exist (verification covered by `scripts/verify_part6.py`).
 
 ---
 
-## Part 7: Dashboard, Bank Domain, Demo Kit — NOT STARTED
+## Part 7: Dashboard (light) — COMPLETE
 
-**Planned files:**
-- `app/streamlit_app.py` — Streamlit dashboard with tabs: Overview, Clusters, Patterns, Root Causes, Prevention, Simulation
-- `app/data_access.py` — Load processed data for UI
-- `app/theme.py` — UI theme and styling
-- `app/views/` — View components
-- `config/bank.yaml` — Bank domain config (mirroring telecom structure)
-- `giq/data/synth_bank.py` — Bank synthetic generator
-- `scripts/verify_part7.py` — Verification for dashboard and bank domain
-- `tests/test_part7.py` — Tests for bank domain and UI
-- `docs/DEMO_SCRIPT.md` — Demo script for presentation
+**Created:**
+- `app/data_access.py` — 52 lines — Cached `load_json(path)` / `load_csv(path)` (mtime-keyed, returns `None` + `st.info` if missing)
+- `app/streamlit_app.py` — 116 lines — Compact 3-page dashboard (sidebar radio + pipeline status check for 7 processed files; KPIs; top-5 root causes; root-cause detail selectbox; actions table + expanders + what-if multiselect line chart)
+- `scripts/verify_part7.py` — 97 lines — Verification script (21 checks: file existence, compilation, domain-word scan scoped to `app/`, processed file existence, data loading, AppTest page rendering, KPI validation)
+- `tests/test_part7_dashboard.py` — 51 lines — 7 pytest tests (all passed)
 
-**Expected features:**
-- Interactive cluster visualization (x/y scatter, size by cluster)
-- Hotspot drill-down by dimension
-- Root cause cards with evidence and systemic score
-- Prevention action tracker with status
-- Simulation slider for what-if scenarios
-- Domain switcher (telecom ↔ bank)
+**Limits verified:**
+- Each app file < 120 lines and `py_compile` clean ✓ (52 and 116 lines)
+- No domain-word leakage (telecom/tower/prepaid/postpaid/gst/recharge/sim card/mnp/roaming) in `app/` ✓
+- All 7 processed files present and loadable ✓
+- All 3 pages render without exception ✓
+- KPIs match computed values from source data ✓
+- `python scripts\verify_all.py --upto 7` → ALL CHECKS PASSED ✓
+
+**Deferred to Part 8:** Full bank-domain demo (bank synthetic generation wired into pipeline, bank dashboard domain support). Bank config `config/bank.yaml` and `giq/data/synth_bank.py` exist but are not yet registered as a pipeline domain step.
+
+---

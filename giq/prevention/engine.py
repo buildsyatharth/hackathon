@@ -384,7 +384,7 @@ def _build_alerts(actions: list[PreventionAction], patterns: dict) -> list[Alert
     return alerts
 
 
-def run(cfg: Config, *, force: bool = False) -> Path:
+def run(cfg: Config, *, force: bool = False, **kwargs) -> Path:
     paths = get_paths(cfg)
     paths.ensure_dirs()
     

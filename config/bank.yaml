@@ -1,0 +1,326 @@
+# GrievanceIQ Bank Domain Configuration
+domain: bank
+display_name: Retail Banking Complaints
+
+# Data generation settings
+dataset:
+  n_rows: 5000
+  seed: 42
+  start_date: '2026-05-01'
+  end_date: '2026-10-31'
+
+# Complaint schema fields
+fields:
+  - name: complaint_id
+    type: str
+  - name: created_at
+    type: datetime
+  - name: customer_id
+    type: str
+  - name: branch
+    type: str
+  - name: channel
+    type: str
+  - name: category
+    type: str
+  - name: issue
+    type: str
+  - name: employee_id
+    type: str
+  - name: vendor
+    type: str
+  - name: release_version
+    type: str
+  - name: complaint_text
+    type: str
+  - name: status
+    type: str
+  - name: resolved_at
+    type: datetime
+  - name: resolution_note
+    type: str
+
+# Field roles used by the domain-generic engine
+roles:
+  id: complaint_id
+  timestamp: created_at
+  customer: customer_id
+  text: complaint_text
+  status: status
+  resolved_at: resolved_at
+  resolution_note: resolution_note
+
+# Hotspot dimensions
+dimensions:
+  - branch
+  - channel
+  - category
+  - issue
+  - employee_id
+  - vendor
+  - release_version
+
+status_values:
+  open:
+    - Open
+  closed:
+    - Resolved
+    - Closed
+  reopened:
+    - Reopened
+
+repeat_window_days: 30
+
+thresholds:
+  min_cluster_size: 15
+  spike_zscore: 2.5
+  spike_min_count: 8
+  hotspot_min_count: 10
+  hotspot_min_lift: 2.5
+  hotspot_alpha: 0.01
+  one_off_days: 3
+  one_off_share: 0.7
+  burst_days: 28
+  burst_share: 0.6
+  emerging_ratio: 2.0
+  cnf_flag_rate: 0.25
+  systemic_flag_score: 50
+
+taxonomy:
+  categories:
+    - id: billing_dispute
+      keywords:
+        - duplicate charge
+        - wrong charge
+        - billing error
+        - overcharge
+        - refund
+        - statement
+    - id: account_access
+      keywords:
+        - locked out
+        - password reset
+        - login
+        - 2fa
+        - account frozen
+        - access
+    - id: loan_processing
+      keywords:
+        - loan
+        - underwriting
+        - appraisal
+        - closing
+        - mortgage
+        - rate lock
+    - id: fee_dispute
+      keywords:
+        - overdraft fee
+        - monthly fee
+        - atm fee
+        - wire fee
+        - service charge
+    - id: fraud
+      keywords:
+        - unauthorized
+        - identity theft
+        - skimming
+        - phishing
+        - account takeover
+    - id: mobile_app
+      keywords:
+        - app crash
+        - biometric
+        - mobile app
+        - transfer failure
+        - deposit failure
+    - id: branch_service
+      keywords:
+        - wait time
+        - branch
+        - teller
+        - appointment
+        - staff
+    - id: other
+      keywords:
+        - general
+        - service quality
+        - customer service
+        - complaint
+  root_cause_types:
+    - id: infrastructure
+      label: Infrastructure
+      description: Faulty or under-provisioned physical or technology assets
+    - id: software_defect
+      label: Software defect
+      description: A bug or bad release in a banking or payments system
+    - id: process_gap
+      label: Process gap
+      description: Broken, missing or ineffective operating procedure
+    - id: vendor_failure
+      label: Vendor failure
+      description: A third-party partner not delivering to standard
+    - id: staffing_training
+      label: Staffing or training
+      description: Skills, capacity or conduct issues in support staff
+    - id: policy_misalignment
+      label: Policy misalignment
+      description: Policy or product terms that conflict with customer expectations
+    - id: communication_gap
+      label: Communication gap
+      description: Customers misinformed or not informed in time
+    - id: external_or_transient
+      label: External or transient
+      description: One-off event outside normal service delivery
+    - id: unknown
+      label: Unknown
+      description: Evidence is not strong enough to name a cause
+
+llm:
+  batch_size: 15
+  max_retries: 4
+  requests_per_minute: 12
+  timeout_seconds: 60
+  cache: true
+
+embedding:
+  backend: auto
+  model: all-MiniLM-L6-v2
+  tfidf_svd_dims: 64
+
+severity_cues:
+  high:
+    - urgent
+    - emergency
+    - critical
+    - legal
+    - lawyer
+    - lost money
+    - financial loss
+  medium:
+    - repeated
+    - again
+    - still not fixed
+    - multiple times
+    - follow up
+    - escalate
+    - supervisor
+    - manager
+    - days
+    - weeks
+  low:
+    - query
+    - question
+    - information
+    - clarification
+    - update
+    - status
+
+sentiment_lexicon:
+  positive:
+    - resolved
+    - fixed
+    - satisfied
+    - happy
+    - thank
+    - good
+    - excellent
+    - great
+    - working
+    - credited
+    - helpful
+  negative:
+    - angry
+    - frustrated
+    - disappointed
+    - worst
+    - terrible
+    - pathetic
+    - useless
+    - waste
+    - horrible
+    - never
+    - failed
+    - broken
+    - wrong
+    - unfair
+    - cheated
+
+hinglish_markers: []
+repeat_phrases:
+  - again
+  - once more
+  - repeated
+  - still
+  - not resolved
+  - same issue
+  - same problem
+  - follow up
+  - reopened
+  - recurring
+  - back again
+
+dimension_hints:
+  branch: infrastructure
+  channel: communication_gap
+  release_version: software_defect
+  vendor: vendor_failure
+  employee_id: staffing_training
+  category: process_gap
+  issue: policy_misalignment
+
+rootcause:
+  max_clusters: 40
+  min_evidence_items: 3
+
+prevention:
+  owners:
+    infrastructure: Platform Engineering
+    software_defect: Platform Engineering
+    process_gap: Operations Excellence
+    vendor_failure: Vendor Management
+    staffing_training: Customer Experience
+    policy_misalignment: Product Management
+    communication_gap: Customer Communications
+    external_or_transient: Incident Management
+    unknown: Root Cause Analysis Team
+  fix_effectiveness:
+    infrastructure: 0.85
+    software_defect: 0.90
+    process_gap: 0.75
+    vendor_failure: 0.70
+    staffing_training: 0.65
+    policy_misalignment: 0.60
+    communication_gap: 0.55
+    external_or_transient: 0.30
+    unknown: 0.20
+  playbook_templates:
+    infrastructure:
+      - Upgrade or replace {dimension}={value} to resolve {label} complaints
+      - Deploy proactive monitoring on {dimension}={value} for early detection of {label}
+    software_defect:
+      - Roll back {dimension}={value} and patch root cause of {label}
+      - Add regression tests for {label} scenario in {dimension}={value}
+    process_gap:
+      - Redesign {dimension} process to prevent {label} failures
+      - Automate {dimension} handoff to eliminate {label} gaps
+    vendor_failure:
+      - Enforce SLA penalties on {dimension}={value} for {label} breaches
+      - Onboard backup vendor for {dimension}={value} to mitigate {label} risk
+    staffing_training:
+      - Retrain {dimension}={value} on {label} handling with new SOPs
+      - Add quality audits for {dimension}={value} on {label} interactions
+    policy_misalignment:
+      - Revise {dimension} terms to align with {label} expectations
+      - Launch transparency campaign for {dimension}={value} on {label}
+    communication_gap:
+      - Send proactive {dimension}={value} notifications for {label} events
+      - Update {dimension} self-service FAQs to cover {label}
+    external_or_transient:
+      - Create incident runbook for {label} affecting {dimension}={value}
+      - Set up automated alerts for {label} patterns in {dimension}={value}
+    unknown:
+      - Deep-dive analysis on {dimension}={value} to identify {label} root cause
+      - Expand data collection on {dimension}={value} for {label} diagnosis
+  max_actions: 15
+  ramp_weeks: 4
+  alert_k_sigma: 3

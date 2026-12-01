@@ -1,0 +1,182 @@
+[
+  {
+    "action_id": "ACT-001",
+    "cluster_id": 1,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 6.53
+    },
+    "current": 1.0,
+    "threshold": 6.53,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-000",
+    "cluster_id": 0,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 6.84
+    },
+    "current": 2.0,
+    "threshold": 6.84,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-015",
+    "cluster_id": 15,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 6.68
+    },
+    "current": 1.0,
+    "threshold": 6.68,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-016",
+    "cluster_id": 16,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.44
+    },
+    "current": 1.0,
+    "threshold": 4.44,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-017",
+    "cluster_id": 17,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 3.27
+    },
+    "current": 2.0,
+    "threshold": 3.27,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-014",
+    "cluster_id": 14,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 3.67
+    },
+    "current": 1.0,
+    "threshold": 3.67,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-026",
+    "cluster_id": 26,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.67
+    },
+    "current": 1.0,
+    "threshold": 4.67,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-019",
+    "cluster_id": 19,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 2.85
+    },
+    "current": 2.0,
+    "threshold": 2.85,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-025",
+    "cluster_id": 25,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 1.89
+    },
+    "current": 1.0,
+    "threshold": 1.89,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-018",
+    "cluster_id": 18,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 2.98
+    },
+    "current": 2.0,
+    "threshold": 2.98,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-002",
+    "cluster_id": 2,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.38
+    },
+    "current": 1.0,
+    "threshold": 4.38,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-004",
+    "cluster_id": 4,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 5.38
+    },
+    "current": 2.0,
+    "threshold": 5.38,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-CNF-004",
+    "cluster_id": 4,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 5.38
+    },
+    "current": 2.0,
+    "threshold": 5.38,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-003",
+    "cluster_id": 3,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.22
+    },
+    "current": 1.0,
+    "threshold": 4.22,
+    "status": "ok"
+  },
+  {
+    "action_id": "ACT-CNF-003",
+    "cluster_id": 3,
+    "rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.22
+    },
+    "current": 1.0,
+    "threshold": 4.22,
+    "status": "ok"
+  }
+]

@@ -1,0 +1,934 @@
+{
+  "meta": {
+    "n_clusters": 33,
+    "noise_share": 0.0872,
+    "silhouette": 0.5914,
+    "embedding_backend": "auto"
+  },
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "size": 20,
+      "label": "Network · MP-T-0417",
+      "top_terms": [
+        "data",
+        "speed",
+        "very",
+        "slow",
+        "since",
+        "last",
+        "week.",
+        "tower",
+        "not",
+        "working"
+      ],
+      "dominant_category": "network_fault",
+      "sample_ids": [
+        "CMP-0000021",
+        "CMP-0000032",
+        "CMP-0000041",
+        "CMP-0000051",
+        "CMP-0000055"
+      ],
+      "date_min": "2026-06-17",
+      "date_max": "2026-10-20",
+      "display_name": "Network · MP-T-0417"
+    },
+    {
+      "cluster_id": 1,
+      "size": 32,
+      "label": "Network · MP-T-0417",
+      "top_terms": [
+        "signal",
+        "strength",
+        "zero",
+        "location.",
+        "tower",
+        "issue",
+        "since",
+        "days.",
+        "abhi",
+        "raha"
+      ],
+      "dominant_category": "network_fault",
+      "sample_ids": [
+        "CMP-0000011",
+        "CMP-0000012",
+        "CMP-0000014",
+        "CMP-0000018",
+        "CMP-0000031"
+      ],
+      "date_min": "2026-05-11",
+      "date_max": "2026-09-25",
+      "display_name": "Network · MP-T-0417"
+    },
+    {
+      "cluster_id": 2,
+      "size": 27,
+      "label": "Network · MP-T-0417",
+      "top_terms": [
+        "frequent",
+        "call",
+        "drops",
+        "and",
+        "internet.",
+        "please",
+        "fix",
+        "tower.",
+        "rahi",
+        "wala"
+      ],
+      "dominant_category": "network_fault",
+      "sample_ids": [
+        "CMP-0000006",
+        "CMP-0000042",
+        "CMP-0000043",
+        "CMP-0000047",
+        "CMP-0000050"
+      ],
+      "date_min": "2026-05-11",
+      "date_max": "2026-10-28",
+      "display_name": "Network · MP-T-0417"
+    },
+    {
+      "cluster_id": 3,
+      "size": 17,
+      "label": "Network · MP-T-0417",
+      "top_terms": [
+        "call",
+        "drops",
+        "frequently",
+        "area",
+        "signal",
+        "for",
+        "hours.",
+        "madhya",
+        "pradesh.",
+        "unknown."
+      ],
+      "dominant_category": "network_fault",
+      "sample_ids": [
+        "CMP-0000000",
+        "CMP-0000001",
+        "CMP-0000002",
+        "CMP-0000044",
+        "CMP-0000069"
+      ],
+      "date_min": "2026-05-04",
+      "date_max": "2026-10-26",
+      "display_name": "Network · MP-T-0417"
+    },
+    {
+      "cluster_id": 4,
+      "size": 40,
+      "label": "Network · MP-T-0417",
+      "top_terms": [
+        "network",
+        "unavailable",
+        "for",
+        "hours.",
+        "tower",
+        "down",
+        "again.",
+        "pehle",
+        "kar",
+        "thi"
+      ],
+      "dominant_category": "network_fault",
+      "sample_ids": [
+        "CMP-0000003",
+        "CMP-0000010",
+        "CMP-0000013",
+        "CMP-0000015",
+        "CMP-0000019"
+      ],
+      "date_min": "2026-05-16",
+      "date_max": "2026-10-11",
+      "display_name": "Network · MP-T-0417"
+    },
+    {
+      "cluster_id": 5,
+      "size": 15,
+      "label": "Billing · v4.2",
+      "top_terms": [
+        "wrong",
+        "charges",
+        "bill.",
+        "billing",
+        "release",
+        "has",
+        "duplicate",
+        "charges.",
+        "v4.0",
+        "v4.2"
+      ],
+      "dominant_category": "billing_error",
+      "sample_ids": [
+        "CMP-0000150",
+        "CMP-0000174",
+        "CMP-0000190",
+        "CMP-0000210",
+        "CMP-0000211"
+      ],
+      "date_min": "2026-06-05",
+      "date_max": "2026-10-29",
+      "display_name": "Billing · v4.2"
+    },
+    {
+      "cluster_id": 6,
+      "size": 41,
+      "label": "Billing",
+      "top_terms": [
+        "unexplained",
+        "charges",
+        "bill",
+        "generated",
+        "with",
+        "wrong.",
+        "v4.0",
+        "v4.2",
+        "thi",
+        "nahi"
+      ],
+      "dominant_category": "billing_error",
+      "sample_ids": [
+        "CMP-0000158",
+        "CMP-0000168",
+        "CMP-0000169",
+        "CMP-0000179",
+        "CMP-0000185"
+      ],
+      "date_min": "2026-05-06",
+      "date_max": "2026-10-28",
+      "display_name": "Billing"
+    },
+    {
+      "cluster_id": 7,
+      "size": 22,
+      "label": "Billing · v4.2",
+      "top_terms": [
+        "incorrect",
+        "gst",
+        "amount",
+        "bill.",
+        "billing",
+        "bug",
+        "suspected.",
+        "v4.2",
+        "v4.0",
+        "aaya"
+      ],
+      "dominant_category": "billing_error",
+      "sample_ids": [
+        "CMP-0000151",
+        "CMP-0000161",
+        "CMP-0000166",
+        "CMP-0000171",
+        "CMP-0000199"
+      ],
+      "date_min": "2026-05-03",
+      "date_max": "2026-10-13",
+      "display_name": "Billing · v4.2"
+    },
+    {
+      "cluster_id": 8,
+      "size": 23,
+      "label": "Billing",
+      "top_terms": [
+        "charged",
+        "for",
+        "services",
+        "not",
+        "used.",
+        "billing",
+        "system",
+        "error",
+        "v4.0.",
+        "v4.2."
+      ],
+      "dominant_category": "billing_error",
+      "sample_ids": [
+        "CMP-0000155",
+        "CMP-0000167",
+        "CMP-0000176",
+        "CMP-0000182",
+        "CMP-0000186"
+      ],
+      "date_min": "2026-05-19",
+      "date_max": "2026-10-30",
+      "display_name": "Billing"
+    },
+    {
+      "cluster_id": 9,
+      "size": 17,
+      "label": "SIM & KYC",
+      "top_terms": [
+        "activation",
+        "failed.",
+        "kyc",
+        "documents",
+        "submitted",
+        "but",
+        "update",
+        "from",
+        "unknown.",
+        "vendor_c."
+      ],
+      "dominant_category": "sim_kyc_activation",
+      "sample_ids": [
+        "CMP-0000260",
+        "CMP-0000264",
+        "CMP-0000291",
+        "CMP-0000298",
+        "CMP-0000302"
+      ],
+      "date_min": "2026-05-04",
+      "date_max": "2026-09-16",
+      "display_name": "SIM & KYC"
+    },
+    {
+      "cluster_id": 10,
+      "size": 18,
+      "label": "SIM & KYC",
+      "top_terms": [
+        "kyc",
+        "rejected",
+        "multiple",
+        "times.",
+        "activation",
+        "stuck",
+        "vendor",
+        "unknown.",
+        "vendor_c.",
+        "hai"
+      ],
+      "dominant_category": "sim_kyc_activation",
+      "sample_ids": [
+        "CMP-0000250",
+        "CMP-0000258",
+        "CMP-0000281",
+        "CMP-0000285",
+        "CMP-0000324"
+      ],
+      "date_min": "2026-05-23",
+      "date_max": "2026-10-12",
+      "display_name": "SIM & KYC"
+    },
+    {
+      "cluster_id": 11,
+      "size": 23,
+      "label": "SIM & KYC",
+      "top_terms": [
+        "sim",
+        "not",
+        "activated",
+        "after",
+        "days.",
+        "kyc",
+        "verification",
+        "pending.",
+        "liye",
+        "thi"
+      ],
+      "dominant_category": "sim_kyc_activation",
+      "sample_ids": [
+        "CMP-0000254",
+        "CMP-0000255",
+        "CMP-0000259",
+        "CMP-0000271",
+        "CMP-0000279"
+      ],
+      "date_min": "2026-05-15",
+      "date_max": "2026-10-25",
+      "display_name": "SIM & KYC"
+    },
+    {
+      "cluster_id": 12,
+      "size": 24,
+      "label": "SIM & KYC",
+      "top_terms": [
+        "sim",
+        "delivery",
+        "delayed",
+        "days.",
+        "vendor",
+        "not",
+        "responding.",
+        "unknown",
+        "vendor_c",
+        "aaya"
+      ],
+      "dominant_category": "sim_kyc_activation",
+      "sample_ids": [
+        "CMP-0000252",
+        "CMP-0000262",
+        "CMP-0000266",
+        "CMP-0000270",
+        "CMP-0000272"
+      ],
+      "date_min": "2026-05-10",
+      "date_max": "2026-10-20",
+      "display_name": "SIM & KYC"
+    },
+    {
+      "cluster_id": 13,
+      "size": 22,
+      "label": "SIM & KYC",
+      "top_terms": [
+        "new",
+        "sim",
+        "not",
+        "working.",
+        "delivery",
+        "was",
+        "late.",
+        "unknown",
+        "vendor_c",
+        "rahi"
+      ],
+      "dominant_category": "sim_kyc_activation",
+      "sample_ids": [
+        "CMP-0000251",
+        "CMP-0000257",
+        "CMP-0000261",
+        "CMP-0000263",
+        "CMP-0000274"
+      ],
+      "date_min": "2026-05-09",
+      "date_max": "2026-10-12",
+      "display_name": "SIM & KYC"
+    },
+    {
+      "cluster_id": 14,
+      "size": 17,
+      "label": "Plan · AGT-0042",
+      "top_terms": [
+        "was",
+        "told",
+        "unlimited",
+        "calls",
+        "but",
+        "charged",
+        "extra.",
+        "agent",
+        "mis-sold",
+        "plan."
+      ],
+      "dominant_category": "plan_missell",
+      "sample_ids": [
+        "CMP-0000349",
+        "CMP-0000351",
+        "CMP-0000356",
+        "CMP-0000386",
+        "CMP-0000399"
+      ],
+      "date_min": "2026-05-28",
+      "date_max": "2026-10-08",
+      "display_name": "Plan · AGT-0042"
+    },
+    {
+      "cluster_id": 15,
+      "size": 28,
+      "label": "Plan · AGT-0087",
+      "top_terms": [
+        "information",
+        "agent",
+        "gave",
+        "wrong",
+        "about",
+        "unknown.",
+        "misleading",
+        "from",
+        "wasted",
+        "time."
+      ],
+      "dominant_category": "plan_missell",
+      "sample_ids": [
+        "CMP-0000417",
+        "CMP-0000419",
+        "CMP-0000420",
+        "CMP-0000439",
+        "CMP-0000443"
+      ],
+      "date_min": "2026-05-10",
+      "date_max": "2026-10-29",
+      "display_name": "Plan · AGT-0087"
+    },
+    {
+      "cluster_id": 16,
+      "size": 21,
+      "label": "Plan · AGT-0042",
+      "top_terms": [
+        "plan",
+        "benefits",
+        "not",
+        "promised",
+        "sale.",
+        "agent",
+        "misled",
+        "me.",
+        "agt-0042",
+        "agt-00"
+      ],
+      "dominant_category": "plan_missell",
+      "sample_ids": [
+        "CMP-0000344",
+        "CMP-0000352",
+        "CMP-0000369",
+        "CMP-0000371",
+        "CMP-0000372"
+      ],
+      "date_min": "2026-06-17",
+      "date_max": "2026-10-16",
+      "display_name": "Plan · AGT-0042"
+    },
+    {
+      "cluster_id": 17,
+      "size": 20,
+      "label": "Plan · AGT-0042",
+      "top_terms": [
+        "mis-selling",
+        "agent",
+        "promised",
+        "benefits",
+        "not",
+        "delivered.",
+        "agt-00.",
+        "unknown",
+        "agt-0042.",
+        "postpaid"
+      ],
+      "dominant_category": "plan_missell",
+      "sample_ids": [
+        "CMP-0000342",
+        "CMP-0000354",
+        "CMP-0000355",
+        "CMP-0000358",
+        "CMP-0000392"
+      ],
+      "date_min": "2026-05-01",
+      "date_max": "2026-10-29",
+      "display_name": "Plan · AGT-0042"
+    },
+    {
+      "cluster_id": 18,
+      "size": 18,
+      "label": "Plan · AGT-0042",
+      "top_terms": [
+        "postpaid",
+        "plan",
+        "does",
+        "not",
+        "include",
+        "promised",
+        "data.",
+        "missold",
+        "agent",
+        "unknown"
+      ],
+      "dominant_category": "plan_missell",
+      "sample_ids": [
+        "CMP-0000341",
+        "CMP-0000364",
+        "CMP-0000379",
+        "CMP-0000384",
+        "CMP-0000388"
+      ],
+      "date_min": "2026-06-03",
+      "date_max": "2026-10-04",
+      "display_name": "Plan · AGT-0042"
+    },
+    {
+      "cluster_id": 19,
+      "size": 15,
+      "label": "Plan · AGT-0042",
+      "top_terms": [
+        "plan",
+        "features",
+        "differ",
+        "from",
+        "what",
+        "agent",
+        "explained.",
+        "unknown",
+        "agt-00",
+        "postpaid"
+      ],
+      "dominant_category": "plan_missell",
+      "sample_ids": [
+        "CMP-0000345",
+        "CMP-0000346",
+        "CMP-0000348",
+        "CMP-0000360",
+        "CMP-0000362"
+      ],
+      "date_min": "2026-06-11",
+      "date_max": "2026-10-26",
+      "display_name": "Plan · AGT-0042"
+    },
+    {
+      "cluster_id": 20,
+      "size": 10,
+      "label": "Recharge & Payment",
+      "top_terms": [
+        "bill",
+        "payment",
+        "not",
+        "credited.",
+        "transaction",
+        "missing",
+        "for",
+        "unknown",
+        "recharge.",
+        "rahi"
+      ],
+      "dominant_category": "recharge_payment_failure",
+      "sample_ids": [
+        "CMP-0000597",
+        "CMP-0000673",
+        "CMP-0000703",
+        "CMP-0000711",
+        "CMP-0000749"
+      ],
+      "date_min": "2026-05-22",
+      "date_max": "2026-10-11",
+      "display_name": "Recharge & Payment"
+    },
+    {
+      "cluster_id": 21,
+      "size": 24,
+      "label": "Recharge & Payment",
+      "top_terms": [
+        "recharge",
+        "failed",
+        "but",
+        "money",
+        "deducted.",
+        "payment",
+        "gateway",
+        "issue.",
+        "wala",
+        "2731"
+      ],
+      "dominant_category": "recharge_payment_failure",
+      "sample_ids": [
+        "CMP-0000625",
+        "CMP-0000636",
+        "CMP-0000652",
+        "CMP-0000658",
+        "CMP-0000760"
+      ],
+      "date_min": "2026-05-01",
+      "date_max": "2026-10-27",
+      "display_name": "Recharge & Payment"
+    },
+    {
+      "cluster_id": 22,
+      "size": 17,
+      "label": "Recharge & Payment",
+      "top_terms": [
+        "failed",
+        "for",
+        "unknown.",
+        "payment",
+        "twice",
+        "amount",
+        "deducted",
+        "but",
+        "recharge.",
+        "auto-recharge"
+      ],
+      "dominant_category": "recharge_payment_failure",
+      "sample_ids": [
+        "CMP-0000599",
+        "CMP-0000615",
+        "CMP-0000675",
+        "CMP-0000719",
+        "CMP-0000827"
+      ],
+      "date_min": "2026-05-01",
+      "date_max": "2026-09-28",
+      "display_name": "Recharge & Payment"
+    },
+    {
+      "cluster_id": 23,
+      "size": 16,
+      "label": "MNP & Porting",
+      "top_terms": [
+        "mnp",
+        "porting",
+        "delayed",
+        "days.",
+        "request",
+        "stuck",
+        "process.",
+        "wala",
+        "kar",
+        "ho."
+      ],
+      "dominant_category": "mnp_porting",
+      "sample_ids": [
+        "CMP-0000596",
+        "CMP-0000645",
+        "CMP-0000648",
+        "CMP-0000654",
+        "CMP-0000684"
+      ],
+      "date_min": "2026-05-06",
+      "date_max": "2026-09-18",
+      "display_name": "MNP & Porting"
+    },
+    {
+      "cluster_id": 24,
+      "size": 16,
+      "label": "MNP & Porting",
+      "top_terms": [
+        "porting",
+        "from",
+        "other",
+        "operator",
+        "stuck.",
+        "update",
+        "for",
+        "days.",
+        "tha",
+        "kar"
+      ],
+      "dominant_category": "mnp_porting",
+      "sample_ids": [
+        "CMP-0000620",
+        "CMP-0000637",
+        "CMP-0000723",
+        "CMP-0000796",
+        "CMP-0000823"
+      ],
+      "date_min": "2026-05-24",
+      "date_max": "2026-10-19",
+      "display_name": "MNP & Porting"
+    },
+    {
+      "cluster_id": 25,
+      "size": 17,
+      "label": "Agent behavior · AGT-0087",
+      "top_terms": [
+        "not",
+        "support",
+        "staff",
+        "trained",
+        "properly.",
+        "could",
+        "resolve",
+        "issue.",
+        "agt-00",
+        "agt-0087"
+      ],
+      "dominant_category": "agent_behavior",
+      "sample_ids": [
+        "CMP-0000415",
+        "CMP-0000423",
+        "CMP-0000434",
+        "CMP-0000445",
+        "CMP-0000446"
+      ],
+      "date_min": "2026-05-17",
+      "date_max": "2026-10-04",
+      "display_name": "Agent behavior · AGT-0087"
+    },
+    {
+      "cluster_id": 26,
+      "size": 22,
+      "label": "Agent behavior · AGT-0087",
+      "top_terms": [
+        "agent",
+        "hung",
+        "me.",
+        "very",
+        "unprofessional",
+        "behavior.",
+        "agt-00",
+        "agt-0087",
+        "baad",
+        "was"
+      ],
+      "dominant_category": "agent_behavior",
+      "sample_ids": [
+        "CMP-0000416",
+        "CMP-0000427",
+        "CMP-0000431",
+        "CMP-0000433",
+        "CMP-0000435"
+      ],
+      "date_min": "2026-05-20",
+      "date_max": "2026-10-06",
+      "display_name": "Agent behavior · AGT-0087"
+    },
+    {
+      "cluster_id": 27,
+      "size": 10,
+      "label": "General",
+      "top_terms": [
+        "general",
+        "complaint",
+        "about",
+        "service",
+        "quality.",
+        "ho.",
+        "phir",
+        "tha",
+        "ka.",
+        "raha"
+      ],
+      "dominant_category": "other",
+      "sample_ids": [
+        "CMP-0000660",
+        "CMP-0000772",
+        "CMP-0000821",
+        "CMP-0000985",
+        "CMP-0001111"
+      ],
+      "date_min": "2026-05-05",
+      "date_max": "2026-10-05",
+      "display_name": "General"
+    },
+    {
+      "cluster_id": 28,
+      "size": 25,
+      "label": "General",
+      "top_terms": [
+        "not",
+        "network",
+        "slow",
+        "during",
+        "festival",
+        "days.",
+        "many",
+        "people",
+        "using",
+        "data."
+      ],
+      "dominant_category": "other",
+      "sample_ids": [
+        "CMP-0000024",
+        "CMP-0000035",
+        "CMP-0000477",
+        "CMP-0000500",
+        "CMP-0000523"
+      ],
+      "date_min": "2026-05-06",
+      "date_max": "2026-10-30",
+      "display_name": "General"
+    },
+    {
+      "cluster_id": 29,
+      "size": 28,
+      "label": "General",
+      "top_terms": [
+        "season",
+        "festive",
+        "network",
+        "load",
+        "network.",
+        "cannot",
+        "make",
+        "calls",
+        "properly.",
+        "festival"
+      ],
+      "dominant_category": "other",
+      "sample_ids": [
+        "CMP-0000004",
+        "CMP-0000008",
+        "CMP-0000164",
+        "CMP-0000475",
+        "CMP-0000476"
+      ],
+      "date_min": "2026-07-07",
+      "date_max": "nan",
+      "display_name": "General"
+    },
+    {
+      "cluster_id": 30,
+      "size": 14,
+      "label": "General · v4.2",
+      "top_terms": [
+        "double",
+        "billing",
+        "this",
+        "month.",
+        "release",
+        "caused",
+        "payment",
+        "failure.",
+        "v4.2",
+        "v4.0"
+      ],
+      "dominant_category": "other",
+      "sample_ids": [
+        "CMP-0000159",
+        "CMP-0000177",
+        "CMP-0000196",
+        "CMP-0000201",
+        "CMP-0000214"
+      ],
+      "date_min": "2026-05-11",
+      "date_max": "2026-08-25",
+      "display_name": "General · v4.2"
+    },
+    {
+      "cluster_id": 31,
+      "size": 7,
+      "label": "General",
+      "top_terms": [
+        "congestion",
+        "due",
+        "festive",
+        "surge.",
+        "speed",
+        "reduced",
+        "everywhere.",
+        "phir",
+        "ke.",
+        "hai"
+      ],
+      "dominant_category": "other",
+      "sample_ids": [
+        "CMP-0000479",
+        "CMP-0000481",
+        "CMP-0000501",
+        "CMP-0000520",
+        "CMP-0000527"
+      ],
+      "date_min": "2026-10-02",
+      "date_max": "2026-10-30",
+      "display_name": "General"
+    },
+    {
+      "cluster_id": 32,
+      "size": 8,
+      "label": "General",
+      "top_terms": [
+        "network",
+        "issues",
+        "area",
+        "since",
+        "yesterday.",
+        "thi",
+        "kya",
+        "liye",
+        "aaya",
+        "phir"
+      ],
+      "dominant_category": "other",
+      "sample_ids": [
+        "CMP-0000609",
+        "CMP-0000646",
+        "CMP-0000745",
+        "CMP-0000746",
+        "CMP-0000935"
+      ],
+      "date_min": "2026-05-06",
+      "date_max": "2026-10-16",
+      "display_name": "General"
+    }
+  ]
+}

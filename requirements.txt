@@ -1,11 +1,12 @@
-pandas
-numpy
-scipy
-scikit-learn
-pyyaml
-requests
-python-dotenv
-streamlit
-plotly
-pytest
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pyyaml==6.0.4
+requests==2.34.2
+python-dotenv==1.2.4
+streamlit==1.67.0
+plotly==7.2.0
+pytest==9.2.0
+joblib==1.6.0
 # Optional: sentence-transformers (CPU torch)

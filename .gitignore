@@ -1,8 +1,72 @@
-data/
-.env
+# Byte-compiled / optimized / DLL files
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
 .venv/
-hackathon/
+venv/
+ENV/
+env/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
 *.bak
 *.corrupt.bak
 *.new
+
+# Project-specific ignores
+hackathon/
+hackathon practice/
+
+# Python cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated pipeline outputs (keep data/sample_complaints.csv and config/)
+data/telecom/raw/
+data/telecom/processed/
+data/telecom/cache/
+data/cache/
+
+# User uploads
+uploads/
+
+# Pipeline run outputs (keep outputs/latest precomputed fallback)
+outputs/[0-9]*/**
+!outputs/latest/
+
+# Large temp/cache folders
+*.tmp
+*.temp
+temp/
+tmp/
+.cache/
+
+# Logs
+*.log
+!streamlit.err.log
+!streamlit.out.log
+
+# Data samples and configs are NOT ignored (committed)
+!data/sample_complaints.csv
+!config/
+!outputs/latest/

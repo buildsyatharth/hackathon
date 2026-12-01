@@ -1,0 +1,16 @@
+{
+  "input_rows": 1479,
+  "rules_enriched": 1479,
+  "llm_enriched": 0,
+  "llm_fallback": 1479,
+  "output_rows": 1479,
+  "llm_stats": {
+    "total_calls": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "errors": 0,
+    "retries": 0
+  },
+  "llm_provider": "mock",
+  "llm_available": false
+}

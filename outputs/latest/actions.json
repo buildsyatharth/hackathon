@@ -1,0 +1,431 @@
+[
+  {
+    "action_id": "ACT-001",
+    "cluster_id": 1,
+    "title": "Fix Network · MP-T-0417",
+    "description": "Replace or upgrade tower_id=MP-T-0417 to resolve Network · MP-T-0417 complaints",
+    "owner": "Network Engineering",
+    "priority": "P1",
+    "effort": "low",
+    "root_cause_type": "infrastructure",
+    "target": {
+      "dimension": "tower_id",
+      "value": "MP-T-0417"
+    },
+    "target_customers": 35,
+    "expected_reduction_pct": 54.8,
+    "attributable_monthly_complaints": 9.2,
+    "expected_complaints_avoided_per_month": 5.1,
+    "rationale": "Cluster Network · MP-T-0417 has systemic_score=64.5, root_cause_type=infrastructure, baseline=9.2/mo. Fix effectiveness for infrastructure is 85%. Expected reduction 54.8% = 5.1 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 6.53
+    },
+    "proactive_message": {
+      "en": "We're fixing Network · MP-T-0417 affecting tower_id=MP-T-0417. Expect fewer issues soon.",
+      "hinglish": "Network · MP-T-0417 jo tower_id=MP-T-0417 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-000",
+    "cluster_id": 0,
+    "title": "Fix Network · MP-T-0417",
+    "description": "Replace or upgrade tower_id=MP-T-0417 to resolve Network · MP-T-0417 complaints",
+    "owner": "Network Engineering",
+    "priority": "P2",
+    "effort": "low",
+    "root_cause_type": "infrastructure",
+    "target": {
+      "dimension": "tower_id",
+      "value": "MP-T-0417"
+    },
+    "target_customers": 37,
+    "expected_reduction_pct": 54.8,
+    "attributable_monthly_complaints": 7.7,
+    "expected_complaints_avoided_per_month": 4.2,
+    "rationale": "Cluster Network · MP-T-0417 has systemic_score=64.5, root_cause_type=infrastructure, baseline=7.7/mo. Fix effectiveness for infrastructure is 85%. Expected reduction 54.8% = 4.2 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 6.84
+    },
+    "proactive_message": {
+      "en": "We're fixing Network · MP-T-0417 affecting tower_id=MP-T-0417. Expect fewer issues soon.",
+      "hinglish": "Network · MP-T-0417 jo tower_id=MP-T-0417 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-015",
+    "cluster_id": 15,
+    "title": "Fix Plan · AGT-0087",
+    "description": "Retrain agent_id=AGT-0087 on Plan · AGT-0087 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0087"
+    },
+    "target_customers": 55,
+    "expected_reduction_pct": 40.5,
+    "attributable_monthly_complaints": 10.3,
+    "expected_complaints_avoided_per_month": 4.2,
+    "rationale": "Cluster Plan · AGT-0087 has systemic_score=62.3, root_cause_type=staffing_training, baseline=10.3/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 40.5% = 4.2 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 6.68
+    },
+    "proactive_message": {
+      "en": "We're fixing Plan · AGT-0087 affecting agent_id=AGT-0087. Expect fewer issues soon.",
+      "hinglish": "Plan · AGT-0087 jo agent_id=AGT-0087 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-016",
+    "cluster_id": 16,
+    "title": "Fix Plan · AGT-0042",
+    "description": "Retrain agent_id=AGT-0042 on Plan · AGT-0042 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0042"
+    },
+    "target_customers": 40,
+    "expected_reduction_pct": 39.8,
+    "attributable_monthly_complaints": 7.2,
+    "expected_complaints_avoided_per_month": 2.8,
+    "rationale": "Cluster Plan · AGT-0042 has systemic_score=61.2, root_cause_type=staffing_training, baseline=7.2/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 39.8% = 2.8 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.44
+    },
+    "proactive_message": {
+      "en": "We're fixing Plan · AGT-0042 affecting agent_id=AGT-0042. Expect fewer issues soon.",
+      "hinglish": "Plan · AGT-0042 jo agent_id=AGT-0042 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-017",
+    "cluster_id": 17,
+    "title": "Fix Plan · AGT-0042",
+    "description": "Retrain agent_id=AGT-0042 on Plan · AGT-0042 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0042"
+    },
+    "target_customers": 31,
+    "expected_reduction_pct": 39.5,
+    "attributable_monthly_complaints": 5.3,
+    "expected_complaints_avoided_per_month": 2.1,
+    "rationale": "Cluster Plan · AGT-0042 has systemic_score=60.8, root_cause_type=staffing_training, baseline=5.3/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 39.5% = 2.1 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 3.27
+    },
+    "proactive_message": {
+      "en": "We're fixing Plan · AGT-0042 affecting agent_id=AGT-0042. Expect fewer issues soon.",
+      "hinglish": "Plan · AGT-0042 jo agent_id=AGT-0042 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-014",
+    "cluster_id": 14,
+    "title": "Fix Plan · AGT-0042",
+    "description": "Retrain agent_id=AGT-0042 on Plan · AGT-0042 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0042"
+    },
+    "target_customers": 27,
+    "expected_reduction_pct": 39.5,
+    "attributable_monthly_complaints": 6.0,
+    "expected_complaints_avoided_per_month": 2.4,
+    "rationale": "Cluster Plan · AGT-0042 has systemic_score=60.7, root_cause_type=staffing_training, baseline=6.0/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 39.5% = 2.4 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 3.67
+    },
+    "proactive_message": {
+      "en": "We're fixing Plan · AGT-0042 affecting agent_id=AGT-0042. Expect fewer issues soon.",
+      "hinglish": "Plan · AGT-0042 jo agent_id=AGT-0042 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-026",
+    "cluster_id": 26,
+    "title": "Fix Agent behavior · AGT-0087",
+    "description": "Retrain agent_id=AGT-0087 on Agent behavior · AGT-0087 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0087"
+    },
+    "target_customers": 43,
+    "expected_reduction_pct": 39.2,
+    "attributable_monthly_complaints": 8.0,
+    "expected_complaints_avoided_per_month": 3.1,
+    "rationale": "Cluster Agent behavior · AGT-0087 has systemic_score=60.3, root_cause_type=staffing_training, baseline=8.0/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 39.2% = 3.1 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.67
+    },
+    "proactive_message": {
+      "en": "We're fixing Agent behavior · AGT-0087 affecting agent_id=AGT-0087. Expect fewer issues soon.",
+      "hinglish": "Agent behavior · AGT-0087 jo agent_id=AGT-0087 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-019",
+    "cluster_id": 19,
+    "title": "Fix Plan · AGT-0042",
+    "description": "Retrain agent_id=AGT-0042 on Plan · AGT-0042 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0042"
+    },
+    "target_customers": 29,
+    "expected_reduction_pct": 38.1,
+    "attributable_monthly_complaints": 5.0,
+    "expected_complaints_avoided_per_month": 1.9,
+    "rationale": "Cluster Plan · AGT-0042 has systemic_score=58.6, root_cause_type=staffing_training, baseline=5.0/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 38.1% = 1.9 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 2.85
+    },
+    "proactive_message": {
+      "en": "We're fixing Plan · AGT-0042 affecting agent_id=AGT-0042. Expect fewer issues soon.",
+      "hinglish": "Plan · AGT-0042 jo agent_id=AGT-0042 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-025",
+    "cluster_id": 25,
+    "title": "Fix Agent behavior · AGT-0087",
+    "description": "Retrain agent_id=AGT-0087 on Agent behavior · AGT-0087 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0087"
+    },
+    "target_customers": 22,
+    "expected_reduction_pct": 37.8,
+    "attributable_monthly_complaints": 4.0,
+    "expected_complaints_avoided_per_month": 1.5,
+    "rationale": "Cluster Agent behavior · AGT-0087 has systemic_score=58.2, root_cause_type=staffing_training, baseline=4.0/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 37.8% = 1.5 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 1.89
+    },
+    "proactive_message": {
+      "en": "We're fixing Agent behavior · AGT-0087 affecting agent_id=AGT-0087. Expect fewer issues soon.",
+      "hinglish": "Agent behavior · AGT-0087 jo agent_id=AGT-0087 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-018",
+    "cluster_id": 18,
+    "title": "Fix Plan · AGT-0042",
+    "description": "Retrain agent_id=AGT-0042 on Plan · AGT-0042 handling with new SOPs",
+    "owner": "Customer Experience",
+    "priority": "P2",
+    "effort": "medium",
+    "root_cause_type": "staffing_training",
+    "target": {
+      "dimension": "agent_id",
+      "value": "AGT-0042"
+    },
+    "target_customers": 32,
+    "expected_reduction_pct": 37.7,
+    "attributable_monthly_complaints": 5.3,
+    "expected_complaints_avoided_per_month": 2.0,
+    "rationale": "Cluster Plan · AGT-0042 has systemic_score=58.0, root_cause_type=staffing_training, baseline=5.3/mo. Fix effectiveness for staffing_training is 65%. Expected reduction 37.7% = 2.0 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 2.98
+    },
+    "proactive_message": {
+      "en": "We're fixing Plan · AGT-0042 affecting agent_id=AGT-0042. Expect fewer issues soon.",
+      "hinglish": "Plan · AGT-0042 jo agent_id=AGT-0042 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-002",
+    "cluster_id": 2,
+    "title": "Fix Network · MP-T-0417",
+    "description": "Replace or upgrade tower_id=MP-T-0417 to resolve Network · MP-T-0417 complaints",
+    "owner": "Network Engineering",
+    "priority": "P2",
+    "effort": "low",
+    "root_cause_type": "infrastructure",
+    "target": {
+      "dimension": "tower_id",
+      "value": "MP-T-0417"
+    },
+    "target_customers": 39,
+    "expected_reduction_pct": 49.3,
+    "attributable_monthly_complaints": 7.4,
+    "expected_complaints_avoided_per_month": 3.6,
+    "rationale": "Cluster Network · MP-T-0417 has systemic_score=58.0, root_cause_type=infrastructure, baseline=7.4/mo. Fix effectiveness for infrastructure is 85%. Expected reduction 49.3% = 3.6 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.38
+    },
+    "proactive_message": {
+      "en": "We're fixing Network · MP-T-0417 affecting tower_id=MP-T-0417. Expect fewer issues soon.",
+      "hinglish": "Network · MP-T-0417 jo tower_id=MP-T-0417 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-004",
+    "cluster_id": 4,
+    "title": "Fix Network · MP-T-0417",
+    "description": "Replace or upgrade tower_id=MP-T-0417 to resolve Network · MP-T-0417 complaints",
+    "owner": "Network Engineering",
+    "priority": "P2",
+    "effort": "low",
+    "root_cause_type": "infrastructure",
+    "target": {
+      "dimension": "tower_id",
+      "value": "MP-T-0417"
+    },
+    "target_customers": 43,
+    "expected_reduction_pct": 48.9,
+    "attributable_monthly_complaints": 9.1,
+    "expected_complaints_avoided_per_month": 4.4,
+    "rationale": "Cluster Network · MP-T-0417 has systemic_score=57.6, root_cause_type=infrastructure, baseline=9.1/mo. Fix effectiveness for infrastructure is 85%. Expected reduction 48.9% = 4.4 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 5.38
+    },
+    "proactive_message": {
+      "en": "We're fixing Network · MP-T-0417 affecting tower_id=MP-T-0417. Expect fewer issues soon.",
+      "hinglish": "Network · MP-T-0417 jo tower_id=MP-T-0417 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-CNF-004",
+    "cluster_id": 4,
+    "title": "CNF Guard: Improve closure verification for Network · MP-T-0417",
+    "description": "Implement stricter closure checks and follow-up for Network · MP-T-0417 to reduce closed-not-fixed rate",
+    "owner": "Operations Excellence",
+    "priority": "P2",
+    "effort": "high",
+    "root_cause_type": "process_gap",
+    "target": null,
+    "target_customers": 43,
+    "expected_reduction_pct": 37.5,
+    "attributable_monthly_complaints": 9.1,
+    "expected_complaints_avoided_per_month": 3.4,
+    "rationale": "Cluster Network · MP-T-0417 has closed-not-fixed rate 26.1% (threshold 25%). Adding guard action to improve closure verification and prevent recurrence.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 5.38
+    },
+    "proactive_message": {
+      "en": "We're addressing CNF Guard: Network · MP-T-0417 issues. Expect fewer problems soon.",
+      "hinglish": "CNF Guard: Network · MP-T-0417 ke issues fix kar rahe hain. Jaldi hi sudhar milega."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-003",
+    "cluster_id": 3,
+    "title": "Fix Network · MP-T-0417",
+    "description": "Replace or upgrade tower_id=MP-T-0417 to resolve Network · MP-T-0417 complaints",
+    "owner": "Network Engineering",
+    "priority": "P2",
+    "effort": "low",
+    "root_cause_type": "infrastructure",
+    "target": {
+      "dimension": "tower_id",
+      "value": "MP-T-0417"
+    },
+    "target_customers": 33,
+    "expected_reduction_pct": 55.5,
+    "attributable_monthly_complaints": 5.8,
+    "expected_complaints_avoided_per_month": 3.2,
+    "rationale": "Cluster Network · MP-T-0417 has systemic_score=65.3, root_cause_type=infrastructure, baseline=5.8/mo. Fix effectiveness for infrastructure is 85%. Expected reduction 55.5% = 3.2 complaints avoided/mo.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.22
+    },
+    "proactive_message": {
+      "en": "We're fixing Network · MP-T-0417 affecting tower_id=MP-T-0417. Expect fewer issues soon.",
+      "hinglish": "Network · MP-T-0417 jo tower_id=MP-T-0417 pe asar karta hai, usse fix kar rahe hain. Jaldi hi improvement milegi."
+    },
+    "source": "rules"
+  },
+  {
+    "action_id": "ACT-CNF-003",
+    "cluster_id": 3,
+    "title": "CNF Guard: Improve closure verification for Network · MP-T-0417",
+    "description": "Implement stricter closure checks and follow-up for Network · MP-T-0417 to reduce closed-not-fixed rate",
+    "owner": "Operations Excellence",
+    "priority": "P2",
+    "effort": "high",
+    "root_cause_type": "process_gap",
+    "target": null,
+    "target_customers": 33,
+    "expected_reduction_pct": 37.5,
+    "attributable_monthly_complaints": 5.8,
+    "expected_complaints_avoided_per_month": 2.2,
+    "rationale": "Cluster Network · MP-T-0417 has closed-not-fixed rate 33.3% (threshold 25%). Adding guard action to improve closure verification and prevent recurrence.",
+    "early_warning_rule": {
+      "metric": "weekly_complaints",
+      "window_days": 7,
+      "threshold": 4.22
+    },
+    "proactive_message": {
+      "en": "We're addressing CNF Guard: Network · MP-T-0417 issues. Expect fewer problems soon.",
+      "hinglish": "CNF Guard: Network · MP-T-0417 ke issues fix kar rahe hain. Jaldi hi sudhar milega."
+    },
+    "source": "rules"
+  }
+]
